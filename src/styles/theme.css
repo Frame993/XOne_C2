@@ -4,6 +4,8 @@
 @import "@fontsource/geist-mono/500.css";
 @import "tailwindcss";
 @import "./tokens.css";
+/* altura animable del fondo de .xo-cells (las líneas entre celdas «se dibujan» hacia abajo) */
+@property --xo-gr-h { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
 
 @source inline("type-hero type-title type-title-md type-title-sm type-heading type-item type-lead type-body type-body-sm type-label type-label-sm type-overline type-micro type-code");
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
@@ -254,7 +256,7 @@
       radial-gradient(circle at 0 0, transparent 6px, var(--xo-c) 6.6px) bottom right / 7px 7px no-repeat;
   }
   /* rejilla de celdas separadas por líneas de 1px (patrón firecrawl) */
-  .xo-cells { display: grid; gap: 1px; background: var(--xo-section-grid-line); border-bottom: 1px solid var(--xo-section-grid-line); }
+  .xo-cells { display: grid; gap: 1px; background: linear-gradient(var(--xo-section-grid-line), var(--xo-section-grid-line)) top / 100% var(--xo-gr-h) no-repeat; border-bottom: 1px solid var(--xo-section-grid-line); transition: --xo-gr-h 1.4s var(--xo-easing-in-out), border-bottom-color 0.4s var(--xo-easing-out) 1.1s; }
   .xo-cells > * { background: var(--xo-color-bg-base); }
   /* reveal al hacer scroll */
   [data-reveal] { transition: opacity var(--xo-duration-slower) var(--xo-easing-out) var(--xo-reveal-delay, 0ms), translate var(--xo-duration-slower) var(--xo-easing-out) var(--xo-reveal-delay, 0ms); }
@@ -299,5 +301,42 @@
   .xo-marquee { animation: xo-marquee 60s linear infinite; }
   .xo-marquee:hover { animation-play-state: paused; }
   @keyframes xo-marquee { to { transform: translateX(-50%); } }
+  /* ── reveal de la rejilla (useGridReveal pone .xo-gr en <html> y data-gr="in" al entrar en pantalla) ──
+     1 línea: se dibuja del centro a los lados · 2 nodos: aparecen con resorte al pasar la línea ·
+     3 índice: crece la barra, entra la etiqueta, un cometa recorre la línea y enciende el nodo central ·
+     cabezal: brillo en el raíl izquierdo que sigue el progreso de lectura. Sin JS o con movimiento reducido: todo visible. */
+  .xo-gr .xo-gr-line { scale: 0 1; transition: scale 1.1s var(--xo-easing-out); }
+  .xo-gr .xo-gr-node { opacity: 0; scale: 0.3; transition: opacity 0.4s var(--xo-easing-out) 0.35s, scale var(--xo-duration-spring) var(--xo-easing-spring) 0.35s; }
+  .xo-gr .xo-gr-bar { scale: 1 0; transition: scale 0.5s var(--xo-easing-out) 0.25s; }
+  .xo-gr .xo-gr-label { opacity: 0; translate: -10px 0; transition: opacity 0.5s var(--xo-easing-out) 0.4s, translate 0.6s var(--xo-easing-out) 0.4s; }
+  .xo-gr .xo-gr-line[data-gr="in"], .xo-gr [data-gr="in"] .xo-gr-line { scale: 1 1; }
+  .xo-gr .xo-gr-node[data-gr="in"], .xo-gr [data-gr="in"] .xo-gr-node { opacity: 1; scale: 1; }
+  .xo-gr [data-gr="in"] .xo-gr-bar { scale: 1 1; }
+  .xo-gr .xo-gr-div { clip-path: inset(0 0 100% 0); transition: clip-path 0.9s var(--xo-easing-in-out) 0.3s; }
+  .xo-gr [data-gr="in"] .xo-gr-div { clip-path: inset(0); }
+  .xo-gr [data-gr="in"] .xo-gr-label { opacity: 1; translate: 0 0; }
+  .xo-gr-comet { opacity: 0; background: linear-gradient(to right, transparent, var(--xo-color-accent-solid) 70%, var(--xo-color-text-accent)); }
+  .xo-gr [data-gr="in"] .xo-gr-comet { animation: xo-comet 1.3s var(--xo-easing-in-out) 0.45s both; }
+  @keyframes xo-comet { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 8rem); opacity: 0; } }
+  .xo-gr-land { opacity: 0; background: var(--xo-color-text-accent); }
+  .xo-gr [data-gr="in"] .xo-gr-land { animation: xo-land 1.6s var(--xo-easing-out) 1.6s both; }
+  @keyframes xo-land { 0% { opacity: 0; box-shadow: 0 0 0 0 var(--xo-color-cyan-alpha-24); } 20% { opacity: 1; box-shadow: 0 0 0 8px var(--xo-color-cyan-alpha-24); } 100% { opacity: 0; box-shadow: 0 0 0 14px transparent; } }
+  /* dibujo de las líneas verticales: raíles fijos al cargar, marcos y celdas al entrar en pantalla */
+  .xo-gr .xo-gr-rails { animation: xo-draw-y 1.6s var(--xo-easing-in-out) both; }
+  @keyframes xo-draw-y { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+  .xo-gr .xo-gr-vline { clip-path: inset(0 0 100% 0); transition: clip-path 1.6s var(--xo-easing-in-out); }
+  .xo-gr .xo-gr-vline[data-gr="in"] { clip-path: inset(0); }
+  .xo-gr .xo-cells:not([data-gr="in"]) { --xo-gr-h: 0%; border-bottom-color: transparent; }
+  .xo-curvy::after, .xo-cells > *::after { transition: opacity 0.5s var(--xo-easing-out) 0.7s; }
+  .xo-gr .xo-curvy:not([data-gr="in"])::after, .xo-gr .xo-cells:not([data-gr="in"]) > *::after { opacity: 0; }
+  .xo-playhead { opacity: 0; translate: 0 calc(var(--xo-scroll, 0) * 72vh); background: linear-gradient(to bottom, transparent, var(--xo-color-accent-solid), transparent); transition: opacity 0.6s var(--xo-easing-out); }
+  .xo-gr .xo-playhead { opacity: 0.9; }
+  @media (prefers-reduced-motion: reduce) {
+    .xo-gr .xo-gr-line, .xo-gr .xo-gr-node, .xo-gr .xo-gr-bar, .xo-gr .xo-gr-label { opacity: 1; scale: 1; translate: none; transition: none; }
+    .xo-gr .xo-gr-rails, .xo-gr .xo-gr-vline, .xo-gr .xo-gr-div { animation: none; clip-path: none; }
+    .xo-gr .xo-cells:not([data-gr="in"]) { --xo-gr-h: 100%; border-bottom-color: var(--xo-section-grid-line); }
+    .xo-gr .xo-curvy:not([data-gr="in"])::after, .xo-gr .xo-cells:not([data-gr="in"]) > *::after { opacity: 1; }
+    .xo-gr [data-gr="in"] .xo-gr-comet, .xo-gr [data-gr="in"] .xo-gr-land { animation: none; }
+  }
   .xo-dot-grid { background-image: radial-gradient(var(--xo-color-border-loud) 1px, transparent 1px); background-size: 16px 16px; }
 }

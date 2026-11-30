@@ -68,3 +68,76 @@ export function withAlpha(color: string, a: number) {
   }
   return color.replace(/rgba?\(([^)]+)\)/, (_, inner) => `rgb(${inner.split(",").slice(0, 3).join(" ")} / ${a})`);
 }
+
+/**
+ * Reveal de la rejilla: un único IntersectionObserver para todos los `[data-gr]` de la página (líneas, nodos,
+ * índices de sección). Marca `data-gr="in"` la primera vez que entran en pantalla y pone `.xo-gr` en <html>
+ * (sin JS no hay clase y todo se ve). También publica el progreso de lectura en `--xo-scroll` (0–1) para el
+ * cabezal de los raíles. Los estilos viven en theme.css (`.xo-gr-*`).
+ */
+export function useGridReveal() {
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.add("xo-gr");
+    const reveal = (el: Element) => el.setAttribute("data-gr", "in");
+    // Turno del hero: si la página se abre con el hero a la vista, lo que hay debajo espera a que el hero termine de
+    // dibujarse (evento «xo:hero-drawn» de su GridCanvas, o un tope de tiempo si no hay lienzo, p. ej. en móvil) y
+    // luego se dibuja en orden de lectura con un pequeño escalonado. Así nunca se ve la sección siguiente terminada
+    // antes que el hero, ni dos zonas dibujándose a destiempo.
+    const hero = document.querySelector("main section");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // sin turno si se vuelve a una posición guardada (recarga, atrás/adelante) o se entra por un ancla
+    const nav = (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.type;
+    let open = reduced || !hero || !!location.hash || nav === "reload" || nav === "back_forward" || window.scrollY > 0 || hero.getBoundingClientRect().top > window.innerHeight * 0.5;
+    const queue: Element[] = [];
+    const timers: number[] = [];
+    // mientras el hero se dibuja, todo lo que va detrás (resto de <main> y pie) espera oculto y luego aparece fundido
+    const held: HTMLElement[] = [];
+    if (!open && hero) {
+      const after: Element[] = [];
+      for (let n = hero.nextElementSibling; n; n = n.nextElementSibling) after.push(n);
+      for (let n = hero.closest("main")?.nextElementSibling; n; n = n.nextElementSibling) after.push(n);
+      for (const el of after) if (el instanceof HTMLElement && el.tagName !== "SCRIPT") { el.style.opacity = "0"; held.push(el); }
+    }
+    const flush = () => {
+      if (open) return;
+      open = true;
+      for (const el of held) { el.style.transition = "opacity 0.7s var(--xo-easing-out)"; el.style.opacity = ""; }
+      timers.push(window.setTimeout(() => held.forEach((el) => (el.style.transition = "")), 800));
+      queue.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+      queue.forEach((el, i) => timers.push(window.setTimeout(() => reveal(el), Math.min(i, 10) * 70)));
+      queue.length = 0;
+    };
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        io.unobserve(e.target);
+        if (open || hero?.contains(e.target)) reveal(e.target);
+        else { e.target.setAttribute("data-gr", "wait"); queue.push(e.target); }
+      }
+    }, { rootMargin: "0px 0px -8% 0px" });
+    window.addEventListener("xo:hero-drawn", flush);
+    // si la persona hace scroll antes de que acabe el hero, no se le hace esperar
+    const onEarlyScroll = () => { if (window.scrollY > 24) flush(); };
+    window.addEventListener("scroll", onEarlyScroll, { passive: true });
+    timers.push(window.setTimeout(flush, window.innerWidth >= 996 ? 2600 : 1500));
+    const scan = () => document.querySelectorAll('[data-gr=""], [data-gr="true"], .xo-cells:not([data-gr]), .xo-curvy:not([data-gr])').forEach((el) => io.observe(el));
+    scan();
+    // contenido que aparece después (pestañas, «ver más»…)
+    let pending = 0;
+    const mo = new MutationObserver(() => { if (!pending) pending = requestAnimationFrame(() => { pending = 0; scan(); }); });
+    mo.observe(document.body, { childList: true, subtree: true });
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const max = root.scrollHeight - window.innerHeight;
+        root.style.setProperty("--xo-scroll", String(max > 0 ? Math.min(1, window.scrollY / max) : 0));
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => { io.disconnect(); mo.disconnect(); cancelAnimationFrame(raf); cancelAnimationFrame(pending); timers.forEach(clearTimeout); window.removeEventListener("xo:hero-drawn", flush); window.removeEventListener("scroll", onEarlyScroll); held.forEach((el) => { el.style.opacity = ""; el.style.transition = ""; }); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); root.classList.remove("xo-gr"); };
+  }, []);
+}

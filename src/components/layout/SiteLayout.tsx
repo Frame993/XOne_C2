@@ -1,6 +1,6 @@
 import { Fragment, useEffect, type ReactNode } from "react";
 import { Button, Eyebrow, Footer, Icon, Navbar, SectionIndex } from "../ui";
-import { FrameRails, FrameSection, FullLine, GRID_STEP, GridCanvas, GridSpacer, PageRails } from "../fx";
+import { FrameRails, FrameSection, FullLine, GRID_STEP, GridCanvas, GridSpacer, PageRails, useGridReveal } from "../fx";
 import * as C from "../../content/xone";
 import { alternate, link, locale, t } from "../../i18n";
 
@@ -76,6 +76,7 @@ export function CTA() {
 /** Barra superior de anuncio: desactivada de momento (default `false`); `announcement` la activa en una página. */
 export function SiteLayout({ title, description, announcement = false, children }: { title: string; description?: string; announcement?: boolean; children: ReactNode }) {
   useHead(title, description);
+  useGridReveal();
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-surface focus:p-3">{t("Saltar al contenido", "Skip to content")}</a>

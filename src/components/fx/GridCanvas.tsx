@@ -80,8 +80,46 @@ export function GridCanvas({ cols = 13, centerCols = 7, topRows = 1, lit: litCou
     // La última fila se alarga hasta la penúltima fila de píxeles: la última es la línea inferior de la sección.
     const box = (q: Rect) => { const y = q.r * GRID_STEP; return { x: q.c * GRID_STEP, y, cw: q.w * GRID_STEP - 1, ch: (q.r + q.h >= R ? h - 1 : (q.r + q.h) * GRID_STEP - 1) - y }; };
 
-    const draw = (now: number) => {
+    // intro: al entrar en pantalla por primera vez, cada celda traza su contorno como un trazo de pluma, en una
+    // onda que nace arriba en el centro (retardo según la distancia). Al terminar se pinta la rejilla normal.
+    let t0: number | null = reduced ? -1e9 : null;
+    const TRACE = 700, SPREAD = 1100;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && t0 === null) { t0 = performance.now(); io.disconnect(); } });
+    io.observe(canvas);
+    const FADE = 350;
+    let done = false;
+    const intro = (now: number) => {
+      if (t0 === null) { ctx.clearRect(0, 0, w, h); return true; }
+      const k = now - t0;
+      if (k > TRACE + SPREAD + FADE) {
+        // avisa una vez de que la rejilla ya está dibujada (useGridReveal da paso a las secciones siguientes)
+        if (!done) { done = true; window.dispatchEvent(new Event("xo:hero-drawn")); }
+        return false;
+      }
       ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = colors.line; ctx.lineWidth = 1;
+      const dmax = Math.hypot(w / 2, h) || 1;
+      for (const q of rects) {
+        const { x, y, cw, ch } = box(q);
+        const p = Math.min(1, Math.max(0, (k - (Math.hypot(x + cw / 2 - w / 2, y + ch / 2) / dmax) * SPREAD) / TRACE));
+        if (p <= 0) continue;
+        const per = 2 * (cw + ch);
+        ctx.setLineDash([per * p, per]);
+        ctx.beginPath(); ctx.roundRect(x - 0.5, y - 0.5, cw + 1, ch + 1, 8.5); ctx.stroke();
+        if (q.side) { ctx.fillStyle = withAlpha(colors.dot, p); for (let j = 0; j < q.h; j++) ctx.fillRect(x + cw / 2 - 1, y + j * GRID_STEP + GRID_CELL / 2 - 1, 2, 2); }
+      }
+      ctx.setLineDash([]);
+      // fundido final hacia la rejilla definitiva (las uniones cóncavas no aparecen de golpe)
+      if (k > TRACE + SPREAD) { ctx.globalAlpha = (k - TRACE - SPREAD) / FADE; paint(now); ctx.globalAlpha = 1; }
+      return true;
+    };
+
+    const draw = (now: number) => {
+      if (intro(now)) return;
+      ctx.clearRect(0, 0, w, h);
+      paint(now);
+    };
+    const paint = (now: number) => {
       ctx.fillStyle = colors.line;
       ctx.fillRect(0, 0, w, h);
       for (const q of rects) {
@@ -107,7 +145,7 @@ export function GridCanvas({ cols = 13, centerCols = 7, topRows = 1, lit: litCou
     if (reduced) draw(now); else raf = requestAnimationFrame(tick);
     const ro = new ResizeObserver(() => { ({ ctx, w, h } = setupCanvas(canvas)); R = Math.max(1, Math.floor(h / GRID_STEP)); rects = layout(cols, R, centerCols, topRows); lits.length = 0; draw(performance.now()); });
     ro.observe(canvas);
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); };
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); };
   }, [colors, reduced, cols, centerCols, topRows, litCount, mirror]);
 
   return <canvas ref={ref} aria-hidden className={cn("pointer-events-none block", className)} style={{ width: cols * GRID_STEP - 1 }} />;

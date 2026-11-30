@@ -35,7 +35,7 @@ export const RAILS = { left: RAIL, right: RAIL_R, mid: MID, frameLeft: FRAME, fr
 export function Connector({ className, style, half }: { className?: string; style?: CSSProperties; half?: "top" | "bottom" }) {
   const clip = half === "bottom" ? "inset(50% 0 0 0)" : half === "top" ? "inset(0 0 50% 0)" : undefined;
   return (
-    <svg aria-hidden viewBox="0 0 21 21" className={cn("pointer-events-none absolute z-[3] size-[21px] -translate-x-1/2 -translate-y-1/2 text-line-faint", className)} style={{ clipPath: clip, ...style }}>
+    <svg aria-hidden data-gr viewBox="0 0 21 21" className={cn("xo-gr-node pointer-events-none absolute z-[3] size-[21px] -translate-x-1/2 -translate-y-1/2 text-line-faint", className)} style={{ clipPath: clip, ...style }}>
       <path fill="currentColor" d="M10 0h1v4.5A6 6 0 0 0 16.5 10H21v1h-4.5A6 6 0 0 0 11 16.5V21h-1v-4.5A6 6 0 0 0 4.5 11H0v-1h4.5A6 6 0 0 0 10 4.5z" />
     </svg>
   );
@@ -48,7 +48,7 @@ export function FullLine({ position = "bottom", frame = false, center = false, c
   const y = position === "top" ? "-0.5px" : "calc(100% - 0.5px)";
   return (
     <>
-      <span aria-hidden className="pointer-events-none absolute left-1/2 z-[2] h-px w-screen -translate-x-1/2 bg-line-faint" style={{ top: position === "top" ? -1 : undefined, bottom: position === "bottom" ? 0 : undefined }} />
+      <span aria-hidden data-gr className="xo-gr-line pointer-events-none absolute left-1/2 z-[2] h-px w-screen -translate-x-1/2 bg-line-faint" style={{ top: position === "top" ? -1 : undefined, bottom: position === "bottom" ? 0 : undefined }} />
       {nodes && <Connector style={{ top: y, left: RAIL }} />}
       {nodes && <Connector style={{ top: y, left: RAIL_R }} />}
       {nodes && center && <Connector half={centerHalf} className="hidden lg:block" style={{ top: y, left: MID }} />}
@@ -62,14 +62,21 @@ export function FullLine({ position = "bottom", frame = false, center = false, c
   );
 }
 
-/** Raíles fijos del contenedor (siempre visibles, por detrás del contenido). */
+/**
+ * Raíles fijos del contenedor (siempre visibles, por detrás del contenido) + «cabezal»: un brillo de acento
+ * en el raíl izquierdo que baja con el progreso de lectura de la página (--xo-scroll, lo pone useGridReveal).
+ */
 export function PageRails() {
-  return <div aria-hidden className="pointer-events-none fixed inset-y-0 z-0 border-x border-line-faint" style={{ left: L, width: CW }} />;
+  return (
+    <div aria-hidden className="xo-gr-rails pointer-events-none fixed inset-y-0 z-0 border-x border-line-faint" style={{ left: L, width: CW }}>
+      <span className="xo-playhead absolute -left-px top-0 h-[28vh] w-px" />
+    </div>
+  );
 }
 
 /** Líneas verticales del marco exterior (contenedor + 101px por lado) para bandas que no son FrameSection (anuncio, header). */
 export function FrameRails() {
-  return <div aria-hidden className="pointer-events-none absolute inset-y-0 hidden w-[calc(var(--xo-size-container)+202px)] border-x border-line-faint lg:block" style={{ left: FL }} />;
+  return <div aria-hidden className="xo-gr-rails pointer-events-none absolute inset-y-0 hidden w-[calc(var(--xo-size-container)+202px)] border-x border-line-faint lg:block" style={{ left: FL }} />;
 }
 
 /** Sección enmarcada a 1314px con columnas exteriores, líneas a todo el ancho arriba/abajo y etiquetas de esquina. */
@@ -77,7 +84,9 @@ export function FrameSection({ children, labels, className, label, style, backgr
   return (
     <section aria-label={label} className={cn("relative", className)} style={style}>
       {/* marco exterior (contenedor + 101px por lado) */}
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 hidden w-[calc(var(--xo-size-container)+202px)] border-x border-line-faint lg:block" style={{ left: FL }}>
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 hidden w-[calc(var(--xo-size-container)+202px)] lg:block" style={{ left: FL }}>
+        {/* bordes del marco: se dibujan de arriba abajo al entrar (el fondo y las etiquetas no se recortan) */}
+        <span data-gr className="xo-gr-vline absolute inset-0 border-x border-line-faint" />
         {background}
         {labels && (
           <div className="type-overline text-fg-muted">
