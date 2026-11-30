@@ -297,7 +297,8 @@ function Related({ n, total, group, own, head }: { n: number; total: number; gro
 /* ---------- Página ---------- */
 
 export function ContentPage({ doc }: { doc: PageDoc }) {
-  const indexed = doc.blocks.filter((b) => "index" in b).length;
+  // el listado de noticias ocupa dos índices («Lo último» + «Archivo»)
+  const indexed = doc.blocks.filter((b) => "index" in b).length + doc.blocks.filter((b) => b.type === "news").length;
   const total = indexed + 1;
   let n = 0;
   return (
@@ -311,8 +312,9 @@ export function ContentPage({ doc }: { doc: PageDoc }) {
         if (b.type === "contact") return <Contact key={i} />;
         if (b.type === "article") return <NewsArticle key={i} slug={b.slug} />;
         if (b.type === "quote") return <Quote key={i} b={b} />;
+        if (b.type === "news") { n += 2; return <NewsList key={i} n={n - 1} total={total} head={b} />; }
         n++;
-        const body = b.type === "news" ? <NewsList /> : b.type === "logos" ? <Logos b={b} /> : b.type === "testimonials" ? <Testimonials b={b} /> : b.type === "cells" ? <Cells b={b} /> : b.type === "rows" ? <Rows b={b} /> : b.type === "chips" ? <Chips b={b} /> : b.type === "showcase" ? <AIShowcase steps={b.steps} /> : <Diagram b={b} />;
+        const body = b.type === "logos" ? <Logos b={b} /> : b.type === "testimonials" ? <Testimonials b={b} /> : b.type === "cells" ? <Cells b={b} /> : b.type === "rows" ? <Rows b={b} /> : b.type === "chips" ? <Chips b={b} /> : b.type === "showcase" ? <AIShowcase steps={b.steps} /> : <Diagram b={b} />;
         return <Fragment key={i}><Indexed n={n} total={total} b={b} afterColor={afterColor}>{body}</Indexed></Fragment>;
       })}
       <Related n={total} total={total} group={doc.group} own={doc.related} head={doc.relatedTitle} />

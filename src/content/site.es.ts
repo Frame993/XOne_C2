@@ -69,7 +69,7 @@ export const groups: Record<GroupKey | "casos-de-exito", NavMenu> = {
     { label: "Casos de éxito", desc: "Proyectos reales de nuestros clientes", href: link("casos-de-exito-xone"), icon: "award" },
     { label: "Noticias", desc: "Novedades de XOne", href: link("noticias"), icon: "news" },
     { label: "Documentación XOne", desc: "Guías y documentación técnica", href: link("documentacionxone"), icon: "book" },
-    { label: "Premios y reconocimientos", desc: "Gartner y otros reconocimientos", href: link("premios-y-reconocimientos"), icon: "award" },
+    { label: "Premios y reconocimientos", desc: "Gartner y otros reconocimientos", href: link("premios-y-reconocimientos"), icon: "badge" },
     { label: "Colaboraciones I+D+i", desc: "Investigación e innovación", href: link("colaboraciones-id"), icon: "flask" },
   ] },
   "comunidad": { label: "Comunidad", items: [
