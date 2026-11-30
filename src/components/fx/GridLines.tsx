@@ -52,10 +52,11 @@ export function FullLine({ position = "bottom", frame = false, center = false, c
       {nodes && <Connector style={{ top: y, left: RAIL }} />}
       {nodes && <Connector style={{ top: y, left: RAIL_R }} />}
       {nodes && center && <Connector half={centerHalf} className="hidden lg:block" style={{ top: y, left: MID }} />}
+      {/* el marco exterior sólo existe dentro de la sección: medio nodo hacia dentro (sin brazo suelto hacia fuera) */}
       {nodes && frame && (
         <>
-          <Connector className="hidden lg:block" style={{ top: y, left: FRAME }} />
-          <Connector className="hidden lg:block" style={{ top: y, left: FRAME_R }} />
+          <Connector half={position === "top" ? "bottom" : "top"} className="hidden lg:block" style={{ top: y, left: FRAME }} />
+          <Connector half={position === "top" ? "bottom" : "top"} className="hidden lg:block" style={{ top: y, left: FRAME_R }} />
         </>
       )}
     </>

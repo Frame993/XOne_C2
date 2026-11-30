@@ -166,7 +166,8 @@ export function Navbar({ menus = [], links = [], cta, secondary, wiki, cases = [
     <header ref={header} className="sticky top-0 z-40 border-b border-(--xo-navbar-border)" onMouseLeave={() => active !== null && open(null, 180)} onMouseEnter={() => window.clearTimeout(timer.current)}>
       {/* fondo translúcido en una capa propia: un backdrop-filter en el <header> convertiría a éste en el bloque contenedor de los hijos "fixed" (velo y menú móvil) */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-(--xo-navbar-bg)/90 backdrop-blur-md" />
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0"><Connector style={{ left: RAILS.left, top: 0.5 }} /><Connector style={{ left: RAILS.right, top: 0.5 }} /><Connector className="hidden lg:block" style={{ left: RAILS.frameLeft, top: 0.5 }} /><Connector className="hidden lg:block" style={{ left: RAILS.frameRight, top: 0.5 }} /></div>
+      {/* nodos del borde inferior: en el marco exterior sólo medio nodo hacia arriba (debajo no siempre sigue el marco) */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0"><Connector style={{ left: RAILS.left, top: 0.5 }} /><Connector style={{ left: RAILS.right, top: 0.5 }} /><Connector half="top" className="hidden lg:block" style={{ left: RAILS.frameLeft, top: 0.5 }} /><Connector half="top" className="hidden lg:block" style={{ left: RAILS.frameRight, top: 0.5 }} /></div>
       {/* columnas exteriores del marco: la rejilla continúa por el header como en la referencia */}
       <FrameRails />
       <div className="xo-container xo-rails flex h-(--xo-navbar-height) items-center justify-between gap-4 px-4">

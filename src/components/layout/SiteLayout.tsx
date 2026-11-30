@@ -46,7 +46,8 @@ function CTAContent() {
       <Eyebrow>{t("Contacto", "Contact")}</Eyebrow>
       <h2 className="text-fg type-title-sm md:type-title-md">{k.title} <span className="text-fg-accent-display">{k.accent}</span></h2>
       <p className="type-body text-fg-secondary">{k.subtitle}</p>
-      <div className="flex flex-wrap justify-center gap-3">
+      {/* mismo ancho para los dos botones (como en los heros); en móvil, apilados a todo el ancho */}
+      <div className="grid w-full gap-3 sm:w-auto sm:auto-cols-fr sm:grid-flow-col">
         <Button href={k.cta.href} iconRight="arrow">{k.cta.label}</Button>
         <Button href={link("casos-de-uso-home")} variant="ghost">{t("Ver casos de uso", "See use cases")}</Button>
       </div>
