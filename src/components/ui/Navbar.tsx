@@ -7,11 +7,12 @@ import { Connector, FrameRails, RAILS } from "../fx/GridLines";
 import { t } from "../../i18n";
 
 export type NavLink = { label: string; href: string; lang?: string; title?: string };
-export type NavItem = { label: string; desc: string; href: string; icon: IconName | string; tag?: string };
-export type NavMenu = { label: string; items: NavItem[]; caseIndex?: number };
+/** `icon` es opcional: los menús de nombres propios (casos de éxito = clientes) van sin icono, porque un icono genérico no dice nada de una empresa. */
+export type NavItem = { label: string; desc: string; href: string; icon?: IconName | string; tag?: string };
+/** Bloque «Destacado» de cada menú: una frase aprobada que tenga que ver con ese menú y una acción. */
+export type NavFeatured = { overline: string; title: string; cta: string; href: string };
+export type NavMenu = { label: string; items: NavItem[]; caseIndex?: number; featured?: NavFeatured };
 export type NavCase = { name: string; sector: string; href: string };
-type Featured = { overline: string; title: string; href: string };
-type Stories = { label: string; desc: string; href: string };
 
 export function ThemeToggle() {
   const [dark, setDark] = useState(() => typeof document !== "undefined" && document.documentElement.dataset.theme === "dark");
@@ -33,7 +34,7 @@ const slug = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCa
 function MenuItem({ item }: { item: NavItem }) {
   return (
     <a href={item.href} className="group/item flex h-full gap-3.5 px-7 py-4 transition-colors duration-200 hover:bg-(--xo-color-menu-hover) focus-visible:bg-(--xo-color-menu-hover)">
-      <Icon name={item.icon as IconName} size={18} className="mt-0.5 shrink-0 text-fg-muted transition-colors duration-200 group-hover/item:text-fg-accent" />
+      {item.icon && <Icon name={item.icon as IconName} size={18} className="mt-0.5 shrink-0 text-fg-muted transition-colors duration-200 group-hover/item:text-fg-accent" />}
       <span className="flex min-w-0 flex-col gap-0.5">
         <span className="flex items-center gap-2 type-label text-fg">
           {item.label}
@@ -45,7 +46,8 @@ function MenuItem({ item }: { item: NavItem }) {
   );
 }
 
-function MenuPanel({ menu, featured, stories, story, id, onNavigate }: { menu: NavMenu; featured?: Featured; stories?: Stories; story?: NavCase; id: string; onNavigate: () => void }) {
+function MenuPanel({ menu, story, id, onNavigate }: { menu: NavMenu; story?: NavCase; id: string; onNavigate: () => void }) {
+  const featured = menu.featured;
   const items: (NavItem | null)[] = menu.items.length % 2 ? [...menu.items, null] : menu.items;
   const line = "border-(--xo-color-menu-border)";
   return (
@@ -67,29 +69,24 @@ function MenuPanel({ menu, featured, stories, story, id, onNavigate }: { menu: N
           <p className={cn("flex h-14 items-center border-b px-7 type-body-sm text-fg-muted", line)}>{t("Destacado", "Featured")}</p>
           {featured && (
             <a href={featured.href} className="group/f flex flex-col gap-3 bg-(--xo-color-signal-bg) px-7 py-6 text-(--xo-color-signal-fg) transition-colors duration-200 hover:bg-(--xo-color-signal-surface)">
-              <span className="flex items-center justify-between type-overline">
-                {featured.overline}
-                <Icon name="external" size={18} className="transition-transform duration-200 group-hover/f:-translate-y-0.5 group-hover/f:translate-x-0.5" />
-              </span>
+              <span className="type-overline opacity-80">{featured.overline}</span>
               <span className="type-lead font-medium text-balance">{featured.title}</span>
+              <span className="mt-2 inline-flex items-center gap-1.5 type-label underline underline-offset-4">
+                {featured.cta}
+                <Icon name="arrow" size={16} className="transition-transform duration-200 group-hover/f:translate-x-0.5" />
+              </span>
             </a>
           )}
           {story && (
             <a href={story.href} className={cn("group/s flex flex-col gap-8 border-b px-7 py-6 transition-colors duration-200 hover:bg-(--xo-color-menu-hover)", line)}>
               <span className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-2 type-overline text-fg-accent"><i className="size-1 bg-accent" aria-hidden />{t("Caso de éxito", "Success story")}</span>
-                <Icon name="external" size={18} className="text-fg-muted transition-transform duration-200 group-hover/s:-translate-y-0.5 group-hover/s:translate-x-0.5 group-hover/s:text-fg-accent" />
+                <Icon name="arrow" size={18} className="text-fg-muted transition-[translate,color] duration-200 group-hover/s:translate-x-0.5 group-hover/s:text-fg-accent" />
               </span>
               <span className="flex flex-col gap-1">
                 <span className="type-title-sm text-fg">{story.name}</span>
                 <span className="type-body text-fg-secondary">{story.sector}</span>
               </span>
-            </a>
-          )}
-          {stories && (
-            <a href={stories.href} className={cn("group/a flex gap-3.5 border-b px-7 py-4 transition-colors duration-200 hover:bg-(--xo-color-menu-hover)", line)}>
-              <Icon name="arrow" size={18} className="mt-0.5 shrink-0 text-fg-muted transition-[translate,color] duration-200 group-hover/a:translate-x-0.5 group-hover/a:text-fg-accent" />
-              <span className="flex flex-col gap-0.5"><span className="type-label text-fg">{stories.label}</span><span className="type-body-sm text-fg-muted">{stories.desc}</span></span>
             </a>
           )}
           <div aria-hidden className="min-h-12 flex-1" />
@@ -101,9 +98,8 @@ function MenuPanel({ menu, featured, stories, story, id, onNavigate }: { menu: N
 
 /* ---------- Navbar ---------- */
 
-export function Navbar({ menus = [], links = [], cta, secondary, wiki, featured, stories, cases = [] }: {
-  menus?: NavMenu[]; links?: NavLink[]; cta: NavLink; secondary?: NavLink; wiki?: NavLink;
-  featured?: Featured; stories?: Stories; cases?: NavCase[];
+export function Navbar({ menus = [], links = [], cta, secondary, wiki, cases = [] }: {
+  menus?: NavMenu[]; links?: NavLink[]; cta: NavLink; secondary?: NavLink; wiki?: NavLink; cases?: NavCase[];
 }) {
   const [active, setActive] = useState<number | null>(null);
   const [mobile, setMobile] = useState(false);
@@ -213,15 +209,15 @@ export function Navbar({ menus = [], links = [], cta, secondary, wiki, featured,
       {/* panel de escritorio + velo sobre la página */}
       {menu && (
         <>
-          <div aria-hidden className={cn("fixed inset-x-0 bottom-0 -z-20 hidden bg-(--xo-color-menu-scrim) transition-opacity duration-250 ease-out motion-reduce:transition-none lg:block", isOpen ? "opacity-100" : "pointer-events-none opacity-0")} style={{ top }} onMouseEnter={() => open(null, 120)} onClick={() => open(null)} />
+          <div aria-hidden className={cn("fixed inset-x-0 bottom-0 -z-20 hidden bg-(--xo-color-menu-scrim) backdrop-blur-sm transition-opacity duration-250 ease-out motion-reduce:transition-none lg:block", isOpen ? "opacity-100" : "pointer-events-none opacity-0")} style={{ top }} onMouseEnter={() => open(null, 120)} onClick={() => open(null)} />
           <div
-            className={cn("absolute inset-x-0 top-full hidden overflow-hidden motion-reduce:transition-none lg:block", isOpen ? "transition-[height] duration-[480ms] ease-[cubic-bezier(0.22,1,0.36,1)]" : "transition-[height] duration-200 ease-in")}
+            className={cn("absolute inset-x-0 top-full hidden overflow-hidden shadow-float motion-reduce:transition-none lg:block", isOpen ? "transition-[height] duration-[480ms] ease-[cubic-bezier(0.22,1,0.36,1)]" : "transition-[height] duration-200 ease-in")}
             style={{ height: isOpen ? height : 0 }}
             onTransitionEnd={(e) => { if (e.target === e.currentTarget && active === null) setShown(null); }}
             inert={active === null}
           >
             <div ref={content}>
-              <MenuPanel key={menu.label} id={`xo-menu-${slug(menu.label)}`} menu={menu} featured={featured} stories={stories} story={menu.caseIndex !== undefined ? cases[menu.caseIndex] : undefined} onNavigate={() => setActive(null)} />
+              <MenuPanel key={menu.label} id={`xo-menu-${slug(menu.label)}`} menu={menu} story={menu.caseIndex !== undefined ? cases[menu.caseIndex] : undefined} onNavigate={() => setActive(null)} />
             </div>
           </div>
         </>
@@ -242,7 +238,7 @@ export function Navbar({ menus = [], links = [], cta, secondary, wiki, featured,
                   {m.items.map((it) => (
                     <li key={it.href}>
                       <a href={it.href} onClick={() => setMobile(false)} className="flex items-center gap-3 px-5 py-3 type-body text-fg-secondary hover:text-fg">
-                        <Icon name={it.icon as IconName} size={18} className="shrink-0 text-fg-muted" />{it.label}
+                        {it.icon && <Icon name={it.icon as IconName} size={18} className="shrink-0 text-fg-muted" />}{it.label}
                         {it.tag && <span className="rounded-xs bg-(--xo-color-accent-subtle) px-1.5 py-px type-micro text-fg-accent">{it.tag}</span>}
                       </a>
                     </li>

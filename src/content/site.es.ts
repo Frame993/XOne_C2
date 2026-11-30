@@ -25,8 +25,8 @@ export const groups: Record<GroupKey | "casos-de-exito", NavMenu> = {
   ] },
   "casos-de-uso": { label: "Casos de uso", items: usos.map((u) => ({ label: u.es.name, desc: u.es.sector, href: link(usoSlug(u)), icon: u.icon })) },
   "casos-de-exito": { label: "Casos de éxito", items: [
-    { label: "Todos los casos de éxito", desc: "Proyectos reales de nuestros clientes", href: link("casos-de-exito-xone"), icon: "award" },
-    ...CASES.map((c) => ({ label: c.name, desc: c.es.area, href: link(`casos-de-exito-xone/${c.slug}`), icon: c.icon })),
+    { label: "Todos los casos de éxito", desc: "Proyectos reales de nuestros clientes", href: link("casos-de-exito-xone") },
+    ...CASES.map((c) => ({ label: c.name, desc: c.es.area, href: link(`casos-de-exito-xone/${c.slug}`) })),
   ] },
   empresa: { label: "Empresa", items: [
     { label: "Sobre nosotros", desc: "Más de 20 años en operación de campo", href: link("sobre-nosotros"), icon: "building" },
@@ -82,15 +82,14 @@ export const groups: Record<GroupKey | "casos-de-exito", NavMenu> = {
 
 /** Menú del header (documento de visión, apartado 12.1): Soluciones · Productos · Casos de uso · Casos de éxito · Empresa. */
 export const nav = {
+  // «Destacado» de cada menú: una frase aprobada (visión 12.2, 5, 10, 12.10, 12.11) relacionada con el menú
   menus: [
-    { ...groups.soluciones, caseIndex: 1 },
-    { ...groups.productos, caseIndex: 4 },
-    groups["casos-de-uso"],
-    groups["casos-de-exito"],
-    { ...groups.empresa, caseIndex: 0 },
+    { ...groups.soluciones, caseIndex: 1, featured: { overline: "ASDD", title: "Software que se construye, se opera y se mejora con agentes.", cta: "Descubrir ASDD", href: link("asdd") } },
+    { ...groups.productos, caseIndex: 4, featured: { overline: "Las cuatro piezas", title: "NappAI Voice escucha, NappAI piensa, XOne ejecuta y XOneCode construye y mejora.", cta: "Descubrir ASDD", href: link("asdd") } },
+    { ...groups["casos-de-uso"], featured: { overline: "Empieza por un caso de uso", title: "Te enseñamos cómo funciona con tu proceso.", cta: "Solicitar una demo", href: link("contacto") } },
+    { ...groups["casos-de-exito"], featured: { overline: "XOne EMM", title: "Lo que ya funciona sigue funcionando, y ahora puede sumar agentes.", cta: "Descubrir XOne EMM", href: link("xone-emm") } },
+    { ...groups.empresa, caseIndex: 0, featured: { overline: "Evento · Próximamente", title: "Presentamos la nueva etapa de XOne en Valencia.", cta: "Explorar", href: link("evento-valencia") } },
   ] as NavMenu[],
-  featured: { overline: "ASDD · Agentes", title: "Agentes que entienden tu operación y construyen la solución que necesita.", href: link("asdd") },
-  stories: { label: "Casos de éxito", desc: "Proyectos reales de nuestros clientes", href: link("casos-de-exito-xone") },
   wiki: { label: "Wiki", href: "https://xoneisp.com/xonedocs/" },
   secondary: { label: "EN", href: alternate("en"), lang: "en", title: "English version" },
   cta: { label: "Solicitar una demo", href: link("contacto") },

@@ -297,9 +297,9 @@
   --xo-color-brand-secondary: var(--xo-color-neutral-50);
   --xo-color-brand-secondary-hover: var(--xo-color-neutral-200);
   --xo-color-brand-secondary-fg: var(--xo-color-neutral-975);
-  --xo-color-menu-bg: var(--xo-color-neutral-950);
-  --xo-color-menu-border: var(--xo-color-neutral-850);
-  --xo-color-menu-hover: var(--xo-color-neutral-900);
+  --xo-color-menu-bg: var(--xo-color-neutral-975);
+  --xo-color-menu-border: var(--xo-color-neutral-925);
+  --xo-color-menu-hover: var(--xo-color-neutral-950);
   --xo-color-menu-scrim: var(--xo-color-black-alpha-72);
   --xo-color-overlay-hover: var(--xo-color-neutral-925);
   --xo-color-overlay-press: var(--xo-color-neutral-850);
@@ -367,9 +367,9 @@
     --xo-color-brand-secondary: var(--xo-color-neutral-50);
     --xo-color-brand-secondary-hover: var(--xo-color-neutral-200);
     --xo-color-brand-secondary-fg: var(--xo-color-neutral-975);
-    --xo-color-menu-bg: var(--xo-color-neutral-950);
-    --xo-color-menu-border: var(--xo-color-neutral-850);
-    --xo-color-menu-hover: var(--xo-color-neutral-900);
+    --xo-color-menu-bg: var(--xo-color-neutral-975);
+    --xo-color-menu-border: var(--xo-color-neutral-925);
+    --xo-color-menu-hover: var(--xo-color-neutral-950);
     --xo-color-menu-scrim: var(--xo-color-black-alpha-72);
     --xo-color-overlay-hover: var(--xo-color-neutral-925);
     --xo-color-overlay-press: var(--xo-color-neutral-850);

@@ -287,10 +287,13 @@ function UseCases() {
             <Reveal as="li" key={x.slug} delay={i % 3}>
               <a href={link(usoSlug(x))} className="group relative flex h-full flex-col gap-3 p-7 transition-colors hover:bg-surface">
                 <span aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-(--xo-duration-slow) ease-(--xo-easing-out) group-hover:scale-x-100" />
-                <span className="flex items-center justify-between type-overline text-fg-muted"><span className="inline-flex items-center gap-2"><Icon name={x.icon} size={14} />{x[locale].sector}</span><span aria-hidden className="font-mono text-xs">{x.n}</span></span>
+                {/* el título manda: arriba y alineado en toda la fila; el sector es contexto y va al pie, junto a la flecha */}
                 <span className="type-item text-fg">{x[locale].name}</span>
                 <span className="flex-1 type-body-sm text-fg-muted">{x[locale].lead}</span>
-                <span className="mt-2 inline-flex items-center gap-1 type-overline text-fg-muted group-hover:text-link">{u.cta}<Icon name="arrow" size={12} className="transition-transform group-hover:translate-x-0.5" /></span>
+                <span className="mt-4 flex items-end justify-between gap-4 border-t border-line-faint pt-4 type-body-sm text-fg-muted">
+                  <span className="inline-flex min-w-0 items-start gap-2"><Icon name={x.icon} size={16} className="mt-0.5 shrink-0" />{x[locale].sector}</span>
+                  <Icon name="arrow" size={16} className="mb-0.5 shrink-0 transition-[translate,color] group-hover:translate-x-0.5 group-hover:text-link" />
+                </span>
               </a>
             </Reveal>
           ))}
@@ -389,12 +392,12 @@ function Cases() {
             const logo = CASE_LOGO[c.name], on = shown.includes(c.name);
             return (
               <Reveal as="li" key={c.name} delay={i % 4}>
-                <a href={c.href} className="group relative flex h-full flex-col gap-1 overflow-hidden p-6 transition-colors hover:bg-surface">
+                <a href={c.href} className="group relative flex h-full flex-col overflow-hidden p-7 transition-colors hover:bg-surface">
                   <span aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-(--xo-duration-slow) ease-(--xo-easing-out) group-hover:scale-x-100" />
-                  <span className={cn("flex flex-col gap-1 transition-[opacity,filter] duration-1000 ease-(--xo-easing-in-out)", on ? "opacity-0 blur-[2px]" : "opacity-100 blur-0")}>
+                  <span className={cn("flex flex-1 flex-col gap-1 transition-[opacity,filter] duration-1000 ease-(--xo-easing-in-out)", on ? "opacity-0 blur-[2px]" : "opacity-100 blur-0")}>
                     <span className="type-item text-fg">{c.name}</span>
-                    <span className="type-body-sm text-fg-muted">{c.sector}</span>
-                    <span className="mt-3 inline-flex items-center gap-1 type-overline text-fg-muted group-hover:text-link">{t("Ver caso", "View story")}<Icon name="arrow" size={12} className="transition-transform group-hover:translate-x-0.5" /></span>
+                    <span className="flex-1 type-body-sm text-fg-muted">{c.sector}</span>
+                    <Icon name="arrow" size={16} className="mt-6 text-fg-muted transition-[translate,color] group-hover:translate-x-0.5 group-hover:text-link" />
                   </span>
                   {/* logo de la empresa, sólo en reposo */}
                   {logo && (

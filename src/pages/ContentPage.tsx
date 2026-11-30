@@ -276,7 +276,7 @@ function Related({ n, total, group, own, head }: { n: number; total: number; gro
           {items.map((it, i) => (
             <Reveal as="li" key={it.href} delay={i % 3}>
               <a href={it.href} className="group flex h-full items-start gap-4 p-7 transition-colors duration-(--xo-duration-base) hover:bg-surface">
-                <IconTile icon={it.icon as IconName} size="md" tone="neutral" className="group-hover:border-accent-border group-hover:bg-accent-subtle group-hover:text-accent-subtle-fg" />
+                {it.icon && <IconTile icon={it.icon as IconName} size="md" tone="neutral" className="group-hover:border-accent-border group-hover:bg-accent-subtle group-hover:text-accent-subtle-fg" />}
                 <span className="flex flex-1 flex-col gap-1">
                   <span className="type-item text-fg">{it.label}</span>
                   <span className="type-body-sm text-fg-muted">{it.desc}</span>

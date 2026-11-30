@@ -118,9 +118,9 @@ const semanticColor = {
   "brand.secondary-fg": ["color.neutral.0", "color.neutral.975"],
   // menús desplegables (patrón de la referencia): en claro la lámina es el mismo fondo de la página y la separación la da el velo;
   // en oscuro la lámina sube un escalón y el velo es negro denso para que se lea como capa
-  "menu.bg": ["color.neutral.50", "color.neutral.950"],
-  "menu.border": ["color.neutral.100", "color.neutral.850"],
-  "menu.hover": ["color.ink-alpha.4", "color.neutral.900"],
+  "menu.bg": ["color.neutral.50", "color.neutral.975"], // oscuro = mismo negro que el header
+  "menu.border": ["color.neutral.100", "color.neutral.925"],
+  "menu.hover": ["color.ink-alpha.4", "color.neutral.950"],
   "menu.scrim": ["color.ink-alpha.40", "color.black-alpha.72"],
   "overlay.hover": ["color.neutral.100", "color.neutral.925"],
   "overlay.press": ["color.neutral.150", "color.neutral.850"],

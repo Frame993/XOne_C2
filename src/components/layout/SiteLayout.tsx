@@ -81,7 +81,7 @@ export function SiteLayout({ title, description, announcement = true, children }
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-surface focus:p-3">{t("Saltar al contenido", "Skip to content")}</a>
       <PageRails />
       {announcement && <Announcement />}
-      <Navbar menus={C.nav.menus} cta={C.nav.cta} secondary={C.nav.secondary} wiki={C.nav.wiki} featured={C.nav.featured} stories={C.nav.stories} cases={C.cases} />
+      <Navbar menus={C.nav.menus} cta={C.nav.cta} secondary={C.nav.secondary} wiki={C.nav.wiki} cases={C.cases} />
       <main id="main">{children}</main>
       {/* fila índice del pie, como las de cada sección */}
       <GridSpacer />
