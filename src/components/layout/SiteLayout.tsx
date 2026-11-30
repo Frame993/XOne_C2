@@ -73,8 +73,8 @@ export function CTA() {
 }
 
 /** Marco común de todas las páginas: anuncio, header, contenido y footer. */
-/** `announcement={false}` oculta la barra superior (p. ej. en la propia página del evento al que enlaza). */
-export function SiteLayout({ title, description, announcement = true, children }: { title: string; description?: string; announcement?: boolean; children: ReactNode }) {
+/** Barra superior de anuncio: desactivada de momento (default `false`); `announcement` la activa en una página. */
+export function SiteLayout({ title, description, announcement = false, children }: { title: string; description?: string; announcement?: boolean; children: ReactNode }) {
   useHead(title, description);
   return (
     <>

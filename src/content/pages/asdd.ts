@@ -27,13 +27,13 @@ const piezas = {
     { label: "Construye", icon: "code" as const, lead: "XOneCode.", text: "Agentes que entienden el problema de negocio y programan la aplicación a medida en poco tiempo, sobre XOne.", link: { label: "Conocer XOneCode", slug: "xonecode" } },
     { label: "Ejecuta", icon: "layers" as const, lead: "XOne.", text: "La plataforma low-code de movilidad con más de 20 años en operación real: apps de campo que funcionan sin cobertura e integradas con los sistemas de la empresa.", link: { label: "Conocer XOne", slug: "que-es-xone" } },
     { label: "Decide y orquesta", icon: "cpu" as const, lead: "NappAI.", text: "El motor de agentes de IA propio: cruza datos, aplica reglas, conecta sistemas y actúa.", link: { label: "Conocer NappAI", slug: "nappai" } },
-    { label: "Conversa", icon: "headset" as const, lead: "NappAI Voice.", text: "Agentes de voz que atienden y hacen llamadas, entienden lo que se acuerda y lo convierten en acciones.", link: { label: "Conocer NappAI Voice", slug: "nappai-voice" } },
+    { label: "Conversa", icon: "voice" as const, lead: "NappAI Voice.", text: "Agentes de voz que atienden y hacen llamadas, entienden lo que se acuerda y lo convierten en acciones.", link: { label: "Conocer NappAI Voice", slug: "nappai-voice" } },
   ],
   en: [
     { label: "Builds", icon: "code" as const, lead: "XOneCode.", text: "Agents that understand the business problem and code the tailor-made application in a short time, on XOne.", link: { label: "Discover XOneCode", slug: "xonecode" } },
     { label: "Executes", icon: "layers" as const, lead: "XOne.", text: "The low-code mobility platform with more than 20 years in real operation: field apps that work without coverage and are integrated with the company's systems.", link: { label: "Discover XOne", slug: "que-es-xone" } },
     { label: "Decides and orchestrates", icon: "cpu" as const, lead: "NappAI.", text: "Our own AI agent engine: it cross-checks data, applies rules, connects systems and acts.", link: { label: "Discover NappAI", slug: "nappai" } },
-    { label: "Converses", icon: "headset" as const, lead: "NappAI Voice.", text: "Voice agents that take and make calls, understand what is agreed and turn it into actions.", link: { label: "Discover NappAI Voice", slug: "nappai-voice" } },
+    { label: "Converses", icon: "voice" as const, lead: "NappAI Voice.", text: "Voice agents that take and make calls, understand what is agreed and turn it into actions.", link: { label: "Discover NappAI Voice", slug: "nappai-voice" } },
   ],
 };
 

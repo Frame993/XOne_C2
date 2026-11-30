@@ -6,51 +6,30 @@ import { ASDD_SCENES } from "../components/fx/AsddScenes";
 import { link, locale, t } from "../i18n";
 import { usos, usoSlug } from "../content/usos";
 import * as C from "../content/xone";
-import { DotMatrix, FrameSection, FullLine, GRID_STEP, GridCanvas, useReducedMotion, GridSpacer, Marquee, Reveal } from "../components/fx";
+import { DotMatrix, FrameSection, FullLine, GRID_STEP, GridCanvas, Orbit, useReducedMotion, GridSpacer, Marquee, Reveal } from "../components/fx";
 
 const TOTAL = 10;
 
-/** Tarjeta interactiva del hero: escribe los 11 casos de uso y recorre el ciclo ASDD (Entender · Construir · Operar · Mejorar). */
-function HeroConsole() {
-  const sectors = usos.map((u) => u[locale].name);
-  const [typed, setTyped] = useState(sectors[0]);
-  const [platform, setPlatform] = useState(0);
-  const reduced = useReducedMotion();
-  useEffect(() => {
-    if (reduced) return;
-    let i = 0, ch = sectors[0].length, deleting = false, wait = 0;
-    const id = setInterval(() => {
-      if (wait > 0) { wait--; return; }
-      const word = sectors[i];
-      if (!deleting) { ch++; if (ch >= word.length) { ch = word.length; deleting = true; wait = 28; } }
-      else { ch--; if (ch <= 0) { deleting = false; i = (i + 1) % sectors.length; ch = 0; setPlatform((p) => (p + 1) % C.hero.cycle.length); } }
-      setTyped(sectors[i].slice(0, ch));
-    }, 55);
-    return () => clearInterval(id);
-  }, [reduced, sectors]);
+/**
+ * Órbita del hero: las cuatro piezas (anillo medio, con nombre) y los 11 casos de uso (anillo exterior) giran
+ * despacio alrededor de ASDD. Sustituye al buscador falso: sin texto que leer, se entiende de un vistazo.
+ */
+function HeroOrbit() {
+  // en el orden del subtítulo: NappAI Voice, NappAI, XOne, XOneCode
+  const p = [3, 2, 0, 1].map((i) => C.home.pieces.items[i]);
   return (
-    <div className="w-full max-w-xl rounded-xl bg-surface p-2 text-left shadow-float">
-      <div className="flex h-12 items-center gap-3 px-3 text-base">
-        <Icon name="search" className="shrink-0 text-fg-muted" />
-        <span className="sr-only">{t("Casos de uso", "Use cases")}: {sectors.join(", ")}</span>
-        <span aria-hidden className="truncate text-fg-secondary">{t("Caso de uso ·", "Use case ·")} <span className="xo-caret text-fg">{typed}</span></span>
-      </div>
-      <div className="flex items-center justify-between gap-3 rounded-lg bg-bg-subtle p-1.5">
-        <ul className="flex min-w-0 gap-1 overflow-x-auto" aria-label={t("Ciclo ASDD", "ASDD cycle")}>
-          {C.hero.cycle.map((p, i) => (
-            <li key={p}>
-              <button type="button" onClick={() => setPlatform(i)} aria-pressed={i === platform}
-                className={cn("inline-flex h-8 items-center gap-1.5 rounded-md px-3 type-overline whitespace-nowrap transition-colors duration-(--xo-duration-base)", i === platform ? "bg-surface text-fg shadow-xs" : "text-fg-muted hover:text-fg")}>
-                <span aria-hidden className={cn("size-1.5 rounded-pill", i === platform ? "bg-accent" : "bg-line-loud")} />{p}
-              </button>
-            </li>
-          ))}
-        </ul>
-        <Button href={C.hero.secondary.href} size="sm" iconRight="arrow" aria-label={C.hero.secondary.label} className="shrink-0 px-2.5!"><span className="sr-only">{C.hero.secondary.label}</span></Button>
-      </div>
-    </div>
+    <Orbit
+      center="ASDD"
+      className="lg:-mx-10 lg:w-[calc(100%+80px)]"
+      inner={p.map((x) => ({ icon: x.icon, label: x.title }))}
+      outer={usos.map((u) => ({ icon: u.icon, label: u[locale].name }))}
+      label={`ASDD: ${p.map((x) => x.title).join(", ")} · ${t("11 casos de uso", "11 use cases")}`}
+    />
   );
 }
+
+// esquinas inferiores del hero: funde hacia el centro y hacia arriba
+const GLYPH_MASK = "linear-gradient(to right,#000,transparent 34%,transparent 66%,#000),linear-gradient(to top,#000 30%,transparent)";
 
 function Hero() {
   const h = C.hero;
@@ -79,23 +58,25 @@ function Hero() {
       background={
         <>
           <GridCanvas centerCols={9} className="h-full" />
+          {/* arte de caracteres solo en las esquinas inferiores del panel central: el centro queda para la órbita y su resplandor */}
+          <div aria-hidden className="pointer-events-none absolute bottom-0 left-1/2 hidden h-[240px] w-[909px] -translate-x-1/2 lg:block" style={{ maskImage: GLYPH_MASK, WebkitMaskImage: GLYPH_MASK, maskComposite: "intersect", WebkitMaskComposite: "source-in" }}>
+            <DotMatrix mode="field" className="inset-0" />
+          </div>
         </>
       }
     >
       <div className="xo-container xo-rails relative lg:border-x-0">
-        <div ref={content} className="relative flex flex-col items-center gap-8 px-5 pt-16 pb-16 text-center lg:mx-auto lg:max-w-[909px] lg:px-10 lg:pt-[calc(101px+56px)] lg:pb-24">
+        <div ref={content} className="relative flex flex-col items-center gap-8 px-5 pt-16 pb-16 text-center lg:mx-auto lg:max-w-[909px] lg:px-10 lg:pt-[calc(101px+56px)] lg:pb-10">
           <Reveal><SectionHeading as="h1" eyebrow={h.eyebrow} title={h.title} accent={h.accent} subtitle={h.subtitle} /></Reveal>
-          <Reveal delay={2} className="flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
+          <Reveal delay={2} className="grid w-full gap-3 sm:w-auto sm:auto-cols-fr sm:grid-flow-col">
             <Button href={h.primary.href} size="lg" iconRight="arrow">{h.primary.label}</Button>
             <Button href={h.secondary.href} size="lg" variant="ghost">{h.secondary.label}</Button>
           </Reveal>
           <Reveal delay={2} as="p" className="type-body-sm text-fg-muted">{h.signature}</Reveal>
           <Reveal delay={3} className="relative flex w-full justify-center">
-            {/* arte de caracteres (el mismo "field" de las cabeceras) por detrás del input, contenido en el bloque central */}
-            <DotMatrix mode="field" className="top-1/2 -inset-x-8 hidden h-[260px] -translate-y-[46%] lg:block" />
-            <div className="relative z-10 flex w-full justify-center"><HeroConsole /></div>
+            <div className="relative z-10 flex w-full justify-center"><HeroOrbit /></div>
           </Reveal>
-          <Reveal as="ul" delay={4} className="flex flex-wrap justify-center gap-x-6 gap-y-2 lg:mt-14" aria-label={t("Datos clave", "Key facts")}>
+          <Reveal as="ul" delay={4} className="relative flex flex-wrap justify-center gap-x-6 gap-y-2 lg:-mt-6" aria-label={t("Datos clave", "Key facts")}>
             {h.proof.map((p) => (
               <li key={p.value} className="flex items-baseline gap-2 type-body-sm text-fg-muted"><strong className="font-semibold text-fg-accent">{p.value}</strong>{p.label}</li>
             ))}

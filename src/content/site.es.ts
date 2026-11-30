@@ -21,7 +21,7 @@ export const groups: Record<GroupKey | "casos-de-exito", NavMenu> = {
     { label: "XOne", desc: "Ejecuta: la plataforma low-code de movilidad", href: link("que-es-xone"), icon: "layers" },
     { label: "XOneCode", desc: "Construye: agentes que programan la aplicación a medida", href: link("xonecode"), icon: "code" },
     { label: "NappAI", desc: "Decide y orquesta: el motor de agentes de IA propio", href: link("nappai"), icon: "cpu" },
-    { label: "NappAI Voice", desc: "Conversa: agentes de voz que atienden y hacen llamadas", href: link("nappai-voice"), icon: "headset" },
+    { label: "NappAI Voice", desc: "Conversa: agentes de voz que atienden y hacen llamadas", href: link("nappai-voice"), icon: "voice" },
   ] },
   "casos-de-uso": { label: "Casos de uso", items: usos.map((u) => ({ label: u.es.name, desc: u.es.sector, href: link(usoSlug(u)), icon: u.icon })) },
   "casos-de-exito": { label: "Casos de éxito", items: [
@@ -210,14 +210,14 @@ export const home = {
       { title: "XOne", role: "Ejecuta", icon: "layers", text: "La plataforma low-code de movilidad con más de 20 años en operación real: apps de campo que funcionan sin cobertura e integradas con los sistemas de la empresa.", href: link("que-es-xone") },
       { title: "XOneCode", role: "Construye", icon: "code", text: "Agentes que entienden el problema de negocio y programan la aplicación a medida en poco tiempo, sobre XOne.", href: link("xonecode") },
       { title: "NappAI", role: "Decide y orquesta", icon: "cpu", text: "El motor de agentes de IA propio: cruza datos, aplica reglas, conecta sistemas y actúa.", href: link("nappai") },
-      { title: "NappAI Voice", role: "Conversa", icon: "headset", text: "Agentes de voz que atienden y hacen llamadas, entienden lo que se acuerda y lo convierten en acciones.", href: link("nappai-voice") },
+      { title: "NappAI Voice", role: "Conversa", icon: "voice", text: "Agentes de voz que atienden y hacen llamadas, entienden lo que se acuerda y lo convierten en acciones.", href: link("nappai-voice") },
     ] as { title: string; role: string; icon: IconName; text: string; href: string }[],
   },
   loop: {
     eyebrow: "El bucle cerrado", title: "De la conversación a la calle,", accent: "y de la calle a la conversación",
     subtitle: "Lo que se acuerda en una conversación se ejecuta en la calle, y lo que pasa en la calle vuelve al cliente en forma de conversación.",
     items: [
-      { tag: "De la conversación a la calle", icon: "headset", text: "Un cliente llama para avisar de una avería. El agente de voz entiende el problema, NappAI consulta el ERP y propone técnico y franja, y la orden aparece en el móvil del técnico con toda la información." },
+      { tag: "De la conversación a la calle", icon: "voice", text: "Un cliente llama para avisar de una avería. El agente de voz entiende el problema, NappAI consulta el ERP y propone técnico y franja, y la orden aparece en el móvil del técnico con toda la información." },
       { tag: "De la calle a la conversación", icon: "map", text: "Un repartidor no encuentra a nadie en casa y pulsa un botón en la app. El agente de voz llama al destinatario, acuerda una alternativa y la ruta se actualiza." },
     ] as { tag: string; icon: IconName; text: string }[],
     note: "Que un hecho en la calle desencadene una conversación solo es posible si la misma plataforma está en el móvil del trabajador. Esa es la ventaja de XOne frente a las empresas que solo hacen bots.",

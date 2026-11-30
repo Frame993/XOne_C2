@@ -71,7 +71,7 @@ function PageHero({ doc, group }: { doc: PageDoc; group: string }) {
           <Reveal delay={2} className="relative flex w-full justify-center">
             {/* el mismo arte de caracteres que el hero de la home, por detrás de las acciones y contenido en el bloque central */}
             <DotMatrix mode="field" className="top-1/2 -inset-x-8 hidden h-[220px] -translate-y-[38%] lg:block" />
-            <div className="relative z-10 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
+            <div className="relative z-10 grid w-full gap-3 sm:w-auto sm:auto-cols-fr sm:grid-flow-col">
               {h.primary !== false && <Button href={C.contact.cta.href} size="lg" iconRight="arrow">{C.contact.cta.label}</Button>}
               {h.secondary && <Button href={resolve(h.secondary)} size="lg" variant={h.primary === false ? "primary" : "ghost"} iconRight={h.primary === false ? "arrow" : undefined}>{h.secondary.label}</Button>}
             </div>

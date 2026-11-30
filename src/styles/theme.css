@@ -270,6 +270,14 @@
   .xo-flow { animation: xo-dash 1.2s linear infinite; }
   @keyframes xo-dash { to { stroke-dashoffset: -16; } }
   @keyframes xo-orbit { to { rotate: 360deg; } }
+  /* pulso que viaja por un radio de la órbita hacia el centro (--r = largo del radio) */
+  /* halo que se expande desde la píldora central de la órbita */
+  .xo-halo { animation: xo-halo 3.2s var(--xo-easing-out) infinite; }
+  @keyframes xo-halo { from { scale: 1; opacity: 0.8; } 70%, to { scale: 1.6 1.9; opacity: 0; } }
+  /* vaivén de un anillo de la órbita (--sway = amplitud; negativo en los nodos para contrarrestar) */
+  @keyframes xo-sway { from { rotate: calc(var(--sway) * -1); } to { rotate: var(--sway); } }
+  .xo-spoke { animation: xo-spoke 5s var(--xo-easing-in-out) infinite both; }
+  @keyframes xo-spoke { 0% { translate: var(--r) 0; opacity: 0; } 15% { opacity: 1; } 55% { translate: 0 0; opacity: 0; } 100% { translate: 0 0; opacity: 0; } }
   @keyframes xo-twinkle { 0%, 100% { scale: 1; opacity: 1; } 50% { scale: 0.8; opacity: 0.6; } }
   .xo-progress { animation: xo-progress linear both; }
   .xo-progress-y { animation: xo-progress-y linear both; }

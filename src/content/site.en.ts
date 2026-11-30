@@ -22,7 +22,7 @@ export const groups: Record<GroupKey | "casos-de-exito", NavMenu> = {
     { label: "XOne", desc: "Executes: the low-code mobility platform", href: link("que-es-xone"), icon: "layers" },
     { label: "XOneCode", desc: "Builds: agents that code the tailor-made application", href: link("xonecode"), icon: "code" },
     { label: "NappAI", desc: "Decides and orchestrates: our own AI agent engine", href: link("nappai"), icon: "cpu" },
-    { label: "NappAI Voice", desc: "Converses: voice agents that take and make calls", href: link("nappai-voice"), icon: "headset" },
+    { label: "NappAI Voice", desc: "Converses: voice agents that take and make calls", href: link("nappai-voice"), icon: "voice" },
   ] },
   "casos-de-uso": { label: "Use cases", items: usos.map((u) => ({ label: u.en.name, desc: u.en.sector, href: link(usoSlug(u)), icon: u.icon })) },
   "casos-de-exito": { label: "Success stories", items: [
@@ -208,14 +208,14 @@ export const home = {
       { title: "XOne", role: "Executes", icon: "layers", text: "The low-code mobility platform with more than 20 years in real operation: field apps that work without coverage and are integrated with the company's systems.", href: link("que-es-xone") },
       { title: "XOneCode", role: "Builds", icon: "code", text: "Agents that understand the business problem and code the tailor-made application in a short time, on XOne.", href: link("xonecode") },
       { title: "NappAI", role: "Decides and orchestrates", icon: "cpu", text: "Our own AI agent engine: it cross-checks data, applies rules, connects systems and acts.", href: link("nappai") },
-      { title: "NappAI Voice", role: "Converses", icon: "headset", text: "Voice agents that take and make calls, understand what is agreed and turn it into actions.", href: link("nappai-voice") },
+      { title: "NappAI Voice", role: "Converses", icon: "voice", text: "Voice agents that take and make calls, understand what is agreed and turn it into actions.", href: link("nappai-voice") },
     ] as { title: string; role: string; icon: IconName; text: string; href: string }[],
   },
   loop: {
     eyebrow: "The closed loop", title: "From the conversation to the street,", accent: "and from the street to the conversation",
     subtitle: "What is agreed in a conversation is executed in the street, and what happens in the street goes back to the customer as a conversation.",
     items: [
-      { tag: "From the conversation to the street", icon: "headset", text: "A customer calls to report a breakdown. The voice agent understands the problem, NappAI checks the ERP and proposes a technician and a time slot, and the order appears on the technician's phone with all the information." },
+      { tag: "From the conversation to the street", icon: "voice", text: "A customer calls to report a breakdown. The voice agent understands the problem, NappAI checks the ERP and proposes a technician and a time slot, and the order appears on the technician's phone with all the information." },
       { tag: "From the street to the conversation", icon: "map", text: "A delivery driver finds nobody at home and taps a button in the app. The voice agent calls the recipient, agrees an alternative and the route is updated." },
     ] as { tag: string; icon: IconName; text: string }[],
     note: "An event in the street triggering a conversation is only possible if the same platform is on the worker's phone. That is XOne's advantage over companies that only build bots.",
