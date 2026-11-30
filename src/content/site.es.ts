@@ -34,6 +34,7 @@ export const groups: Record<GroupKey | "casos-de-exito", NavMenu> = {
     { label: "Noticias", desc: "Novedades de XOne", href: link("noticias"), icon: "news" },
     { label: "Certificaciones", desc: "ENS e ISO/IEC 27001", href: link("certificaciones"), icon: "shield" },
     { label: "Financiación europea", desc: "Proyectos cofinanciados por la UE", href: link("financiacion-europea"), icon: "euro" },
+    { label: "Wiki", desc: "Guías y documentación técnica", href: "https://xoneisp.com/xonedocs/", icon: "book" },
   ] },
   "plataforma": { label: "Plataforma XOne", items: [
     { label: "Plataforma XOne", desc: "Qué es XOne y cómo funciona", href: link("que-es-xone"), icon: "layers" },

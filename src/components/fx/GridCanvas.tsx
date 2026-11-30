@@ -84,7 +84,11 @@ export function GridCanvas({ cols = 13, centerCols = 7, topRows = 1, lit: litCou
     // onda que nace arriba en el centro (retardo según la distancia). Al terminar se pinta la rejilla normal.
     let t0: number | null = reduced ? -1e9 : null;
     const TRACE = 700, SPREAD = 1100;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && t0 === null) { t0 = performance.now(); io.disconnect(); } });
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && t0 === null) {
+      // en la intro, el lienzo del hero arranca cuando el header ya ha entrado (mismo retraso que sus líneas)
+      const wait = document.documentElement.classList.contains("xo-intro") && canvas.closest("[data-gr-hero]") ? 450 : 0;
+      t0 = performance.now() + wait; io.disconnect();
+    } });
     io.observe(canvas);
     const FADE = 350;
     let done = false;

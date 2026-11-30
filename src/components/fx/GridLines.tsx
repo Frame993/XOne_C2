@@ -90,11 +90,11 @@ export function FrameSection({ children, labels, className, label, style, backgr
         <span data-gr className="xo-gr-vline absolute inset-0 border-x border-line-faint" />
         {background}
         {labels && (
-          <div className="type-overline text-fg-muted">
-            <span className="absolute top-3 left-3 flex items-center gap-1.5"><i className="size-1 bg-accent" />{labels[0]}</span>
-            <span className="absolute top-3 right-3 flex items-center gap-1.5"><i className="size-1 bg-accent" />{labels[1]}</span>
-            <span className="absolute bottom-3 left-3 flex items-center gap-1.5"><i className="size-1 bg-accent" />{labels[2]}</span>
-            <span className="absolute right-3 bottom-3 flex items-center gap-1.5"><i className="size-1 bg-accent" />{labels[3]}</span>
+          <div className="type-overline text-fg-decorative">
+            {/* en vertical, pegadas al borde exterior: la columna mide 100px de ancho pero toda la altura del hero, así cabe cualquier palabra */}
+            {(["top-4 left-3", "top-4 right-3", "bottom-4 left-3", "right-3 bottom-4"] as const).map((pos, i) => (
+              <span key={i} className={cn("absolute whitespace-nowrap [writing-mode:vertical-rl]", pos)}>{labels[i]}</span>
+            ))}
           </div>
         )}
       </div>

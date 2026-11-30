@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { cn } from "./utils";
 import { Logo } from "./Logo";
 import { Button } from "./Button";
@@ -32,12 +32,14 @@ const slug = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCa
 /* ---------- Panel desplegable (escritorio) ---------- */
 
 function MenuItem({ item }: { item: NavItem }) {
+  const external = /^https?:/.test(item.href);
   return (
-    <a href={item.href} className="group/item flex h-full gap-3.5 px-7 py-4 transition-colors duration-200 hover:bg-(--xo-color-menu-hover) focus-visible:bg-(--xo-color-menu-hover)">
+    <a href={item.href} {...(external ? { target: "_blank", rel: "noopener" } : {})} className="group/item flex h-full gap-3.5 px-7 py-4 transition-colors duration-200 hover:bg-(--xo-color-menu-hover) focus-visible:bg-(--xo-color-menu-hover)">
       {item.icon && <Icon name={item.icon as IconName} size={18} className="mt-0.5 shrink-0 text-fg-muted transition-colors duration-200 group-hover/item:text-fg-accent" />}
       <span className="flex min-w-0 flex-col gap-0.5">
         <span className="flex items-center gap-2 type-label text-fg">
           {item.label}
+          {external && <Icon name="external" size={12} className="text-fg-muted" />}
           {item.tag && <span className="rounded-xs bg-(--xo-color-accent-subtle) px-1.5 py-px type-micro text-fg-accent">{item.tag}</span>}
         </span>
         <span className="type-body-sm text-fg-muted">{item.desc}</span>
@@ -163,20 +165,22 @@ export function Navbar({ menus = [], links = [], cta, secondary, wiki, cases = [
   const isOpen = active !== null && expanded;
 
   return (
-    <header ref={header} className="sticky top-0 z-40 border-b border-(--xo-navbar-border)" onMouseLeave={() => active !== null && open(null, 180)} onMouseEnter={() => window.clearTimeout(timer.current)}>
+    <header ref={header} data-gr className="xo-gr-head sticky top-0 z-40 border-b border-(--xo-navbar-border)" onMouseLeave={() => active !== null && open(null, 180)} onMouseEnter={() => window.clearTimeout(timer.current)}>
       {/* fondo translúcido en una capa propia: un backdrop-filter en el <header> convertiría a éste en el bloque contenedor de los hijos "fixed" (velo y menú móvil) */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-(--xo-navbar-bg)/90 backdrop-blur-md" />
       {/* nodos del borde inferior: en el marco exterior sólo medio nodo hacia arriba (debajo no siempre sigue el marco) */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0"><Connector style={{ left: RAILS.left, top: 0.5 }} /><Connector style={{ left: RAILS.right, top: 0.5 }} /><Connector half="top" className="hidden lg:block" style={{ left: RAILS.frameLeft, top: 0.5 }} /><Connector half="top" className="hidden lg:block" style={{ left: RAILS.frameRight, top: 0.5 }} /></div>
       {/* columnas exteriores del marco: la rejilla continúa por el header como en la referencia */}
       <FrameRails />
-      <div className="xo-container xo-rails flex h-(--xo-navbar-height) items-center justify-between gap-4 px-4">
-        <a href="/" className="shrink-0 rounded-sm" aria-label="XOne, inicio"><Logo /></a>
+      {/* logo | menú centrado en el eje de la página (el mismo que los titulares del hero) | acciones a la derecha */}
+      <div className="xo-container xo-rails flex h-(--xo-navbar-height) items-center justify-between gap-4 px-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        {/* entrada del header (orden: logo → menús → acciones); la animan .xo-gr-st y --i en theme.css */}
+        <a href="/" className="xo-gr-st shrink-0 justify-self-start rounded-sm" style={{ "--i": 0 } as CSSProperties} aria-label="XOne, inicio"><Logo /></a>
 
         <nav aria-label={t("Principal", "Main")} className="hidden lg:block">
           <ul className="flex items-center gap-0.5">
             {menus.map((m, i) => (
-              <li key={m.label}>
+              <li key={m.label} className="xo-gr-st" style={{ "--i": i + 1 } as CSSProperties}>
                 <button
                   ref={(el) => { triggers.current[i] = el; }}
                   type="button"
@@ -184,23 +188,24 @@ export function Navbar({ menus = [], links = [], cta, secondary, wiki, cases = [
                   aria-controls={`xo-menu-${slug(m.label)}`}
                   onClick={() => open(active === i ? null : i)}
                   onMouseEnter={() => open(i, active === null ? 90 : 0)}
-                  className={cn("inline-flex h-8 items-center gap-1 rounded-md px-2.5 type-label text-(--xo-navbar-link-fg) transition-colors duration-(--xo-duration-instant) hover:bg-(--xo-navbar-link-bg-hover)", active === i && "bg-(--xo-color-overlay-press) text-fg")}
+                  className={cn("inline-flex h-8 items-center gap-1 rounded-md px-2 type-label xl:px-2.5 text-(--xo-navbar-link-fg) transition-colors duration-(--xo-duration-instant) hover:bg-(--xo-navbar-link-bg-hover)", active === i && "bg-(--xo-color-overlay-press) text-fg")}
                 >
                   {m.label}
                   <Icon name="chevron-down" size={14} className={cn("text-fg-muted transition-transform duration-(--xo-duration-base)", active === i && "rotate-180")} />
                 </button>
               </li>
             ))}
-            {links.map((l) => (
-              <li key={l.href}><a href={l.href} onMouseEnter={() => active !== null && open(null)} className="inline-flex h-8 items-center rounded-md px-2.5 type-label text-(--xo-navbar-link-fg) transition-colors duration-(--xo-duration-instant) hover:bg-(--xo-navbar-link-bg-hover)">{l.label}</a></li>
+            {links.map((l, j) => (
+              <li key={l.href} className="xo-gr-st" style={{ "--i": menus.length + 1 + j } as CSSProperties}><a href={l.href} onMouseEnter={() => active !== null && open(null)} className="inline-flex h-8 items-center rounded-md px-2.5 type-label text-(--xo-navbar-link-fg) transition-colors duration-(--xo-duration-instant) hover:bg-(--xo-navbar-link-bg-hover)">{l.label}</a></li>
             ))}
           </ul>
         </nav>
 
-        <div className="flex items-center gap-1.5">
-          {wiki && <a href={wiki.href} className="hidden h-8 items-center gap-1 rounded-md px-2.5 type-label text-fg-secondary hover:bg-hover hover:text-fg xl:inline-flex">{wiki.label}<Icon name="external" size={14} /></a>}
+        {/* utilidad (idioma) | acción principal, separadas por una línea fina */}
+        <div className="xo-gr-st flex items-center gap-1.5 justify-self-end" style={{ "--i": menus.length + links.length + 1 } as CSSProperties}>
           {secondary && <a href={secondary.href} hrefLang={secondary.lang} className="hidden h-8 items-center rounded-md px-2.5 type-label text-fg-secondary hover:bg-hover hover:text-fg sm:inline-flex" lang={secondary.lang} title={secondary.title}>{secondary.label}</a>}
-          <Button href={cta.href} size="sm" className="ml-1 max-sm:hidden">{cta.label}</Button>
+          {secondary && <i aria-hidden className="mx-1.5 hidden h-5 w-px bg-line sm:block" />}
+          <Button href={cta.href} size="sm" className="max-sm:hidden">{cta.label}</Button>
           <button type="button" className="inline-flex size-9 items-center justify-center rounded-md hover:bg-hover lg:hidden" aria-expanded={mobile} aria-controls="xo-mobile-nav" aria-label={mobile ? t("Cerrar menú", "Close menu") : t("Abrir menú", "Open menu")} onClick={() => setMobile((o) => !o)}>
             <Icon name={mobile ? "close" : "menu"} size={20} />
           </button>

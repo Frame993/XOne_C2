@@ -99,9 +99,11 @@ export function useGridReveal() {
       for (let n = hero.closest("main")?.nextElementSibling; n; n = n.nextElementSibling) after.push(n);
       for (const el of after) if (el instanceof HTMLElement && el.tagName !== "SCRIPT") { el.style.opacity = "0"; held.push(el); }
     }
+    if (!open && hero) { root.classList.add("xo-intro"); hero.setAttribute("data-gr-hero", ""); }
     const flush = () => {
       if (open) return;
       open = true;
+      timers.push(window.setTimeout(() => root.classList.remove("xo-intro"), 900));
       for (const el of held) { el.style.transition = "opacity 0.7s var(--xo-easing-out)"; el.style.opacity = ""; }
       timers.push(window.setTimeout(() => held.forEach((el) => (el.style.transition = "")), 800));
       queue.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
@@ -112,7 +114,8 @@ export function useGridReveal() {
       for (const e of entries) {
         if (!e.isIntersecting) continue;
         io.unobserve(e.target);
-        if (open || hero?.contains(e.target)) reveal(e.target);
+        // el hero y lo que va antes (header) entran ya; lo de después espera su turno
+        if (open || hero?.contains(e.target) || (hero && hero.compareDocumentPosition(e.target) & Node.DOCUMENT_POSITION_PRECEDING)) reveal(e.target);
         else { e.target.setAttribute("data-gr", "wait"); queue.push(e.target); }
       }
     }, { rootMargin: "0px 0px -8% 0px" });
@@ -138,6 +141,6 @@ export function useGridReveal() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
-    return () => { io.disconnect(); mo.disconnect(); cancelAnimationFrame(raf); cancelAnimationFrame(pending); timers.forEach(clearTimeout); window.removeEventListener("xo:hero-drawn", flush); window.removeEventListener("scroll", onEarlyScroll); held.forEach((el) => { el.style.opacity = ""; el.style.transition = ""; }); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); root.classList.remove("xo-gr"); };
+    return () => { io.disconnect(); mo.disconnect(); cancelAnimationFrame(raf); cancelAnimationFrame(pending); timers.forEach(clearTimeout); window.removeEventListener("xo:hero-drawn", flush); window.removeEventListener("scroll", onEarlyScroll); held.forEach((el) => { el.style.opacity = ""; el.style.transition = ""; }); root.classList.remove("xo-intro"); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };  // .xo-gr se queda: la pone index.html antes del primer pintado (quitarla haría reaparecer y re-animar todo)
   }, []);
 }
