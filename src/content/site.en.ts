@@ -35,6 +35,7 @@ export const groups: Record<GroupKey | "casos-de-exito", NavMenu> = {
     { label: "News", desc: "What's new at XOne", href: link("noticias"), icon: "news" },
     { label: "Certifications", desc: "ENS and ISO/IEC 27001", href: link("certificaciones"), icon: "shield" },
     { label: "European funding", desc: "Projects co-funded by the EU", href: link("financiacion-europea"), icon: "euro" },
+    { label: "For partners", desc: "Join the XOne partner network", href: link("hazte-partner-xone"), icon: "handshake" },
     { label: "Wiki", desc: "Guides and technical documentation", href: "https://xoneisp.com/xonedocs/", icon: "book" },
   ] },
   "plataforma": { label: "XOne platform", items: [
@@ -100,10 +101,9 @@ export const nav = {
 export const hero = {
   // ASDD message: vision document v1 (Nov 2026), section 12.2
   eyebrow: "Agent Self-Driven Development Platform",
-  title: "The platform where agents",
-  accent: "move your operation forward",
-  subtitle: "NappAI Voice listens, NappAI thinks, XOne executes and XOneCode builds and improves. You decide.",
-  signature: "The experience you know, with the AI you need.",
+  title: "The platform you need,",
+  accent: "with AI agents that understand your operation",
+  subtitle: "Our own AI agents that understand your process, build the tailor-made app and put it to work in the field. You decide.",
   primary: { label: "Request a demo", href: link("contacto") },
   secondary: { label: "Discover ASDD", href: link("asdd") },
   cycle: ["Understand", "Build", "Operate", "Improve"] as [string, string, string, string],
@@ -152,7 +152,7 @@ export const eventPage = {
   meanwhile: { eyebrow: "In the meantime", title: "Discover what", accent: "we will present" },
   links: [
     { label: "ASDD", text: "The new way of working with agents.", href: link("asdd") },
-    { label: "Use cases", text: "Eleven solutions, from the call to the street.", href: link("casos-de-uso-home") },
+    { label: "Use cases", text: "Eleven use cases, from the call to the street.", href: link("casos-de-uso-home") },
     { label: "Request a demo", text: "We show you how it works with your process.", href: link("contacto") },
   ],
   mail: "or email us at",
@@ -171,7 +171,7 @@ export const contact = {
 };
 
 export const footer = {
-  statement: { title: "The platform where agents", accent: "move your operation forward." },
+  statement: { title: "The platform you need,", accent: "with AI agents that understand your operation." },
   contactTitle: "Contact",
   columns: [
     { title: "Solutions", links: [["ASDD", "asdd"], ["XOne EMM", "xone-emm"], ["Use cases", "casos-de-uso-home"], ["Success stories", "casos-de-exito-xone"]] },
@@ -186,6 +186,7 @@ export const footer = {
 
 /** Home sections (vision document, section 12). Translation of the Spanish text. */
 export const home = {
+  seo: { title: "XOne · Agent Self-Driven Development Platform", description: hero.subtitle },
   what: {
     eyebrow: "What ASDD is", title: "More than 20 years of real operation,", accent: "now with agents",
     lead: "A platform where our own AI agents understand your process, develop the solution and make it work in the field.",
@@ -221,24 +222,10 @@ export const home = {
     ] as { tag: string; icon: IconName; text: string }[],
     note: "An event in the street triggering a conversation is only possible if the same platform is on the worker's phone. That is XOne's advantage over companies that only build bots.",
   },
-  solutions: {
-    eyebrow: "Two solutions", title: "Two solutions,", accent: "one platform",
-    subtitle: "What already works keeps working, and now it can add agents. Each customer moves at the pace they want, starting with a specific use case.",
-    items: [
-      { tag: "Main message", title: "Agent Self-Driven Development Platform (ASDD)", text: "The new way of working with agents.", href: link("asdd"), cta: "Discover ASDD" },
-      { tag: "The foundation", title: "XOne EMM", text: "The enterprise mobility solution XOne has been deploying for years, which brings together all the previous products. It is the foundation ASDD rests on.", href: link("xone-emm"), cta: "Discover XOne EMM" },
-    ],
-  },
-  usos: { eyebrow: "Use cases", title: "Eleven solutions,", accent: "from the call to the street", cta: "See the use case", all: "See all use cases", allHref: link("casos-de-uso-home") },
-  why: {
-    eyebrow: "Why XOne", title: "What", accent: "sets us apart",
-    items: [
-      { lead: "More than 20 years in field operations.", text: "XOne's AI comes from knowing how a technician, a delivery driver or an inspector works. Certified staff and customers in production." },
-      { lead: "Our own AI.", text: "XOneCode, NappAI and NappAI Voice are developed in-house within the XOne ecosystem, not a layer on top of someone else's service." },
-      { lead: "The full cycle on one platform.", text: "Conversation, decision, field execution and software evolution, without gluing together tools from different vendors." },
-      { lead: "Proven foundation.", text: "Apps that work without coverage, with photo, signature and geolocation, integrated with the company's systems." },
-      { lead: "The person decides.", text: "Human approvals, rules the agents cannot skip, hand-off to a person when needed and a log of what each agent does." },
-    ],
+  usos: { eyebrow: "In operation", title: "Eleven use cases,", accent: "from the call to the street", cta: "See the use case", all: "See all use cases", allHref: link("casos-de-uso-home") },
+  proof: {
+    index: "Proof", eyebrow: "Success stories", title: "The foundation:", accent: "more than 20 years in production with XOne EMM",
+    subtitle: "Carsharing, electrical substations, field forces, regulated parking, maintenance, transport, pharmaceutical distribution and risk prevention.",
   },
   // [PENDING] event date and link; remove after the event
   event: { badge: "Coming soon", title: "We present XOne's new chapter in Valencia.", cta: { label: "Explore", href: link("evento-valencia") } },

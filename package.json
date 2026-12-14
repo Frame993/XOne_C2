@@ -6,7 +6,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "vite",
-    "build": "node scripts/build-tokens.mjs && tsc && vite build",
+    "build": "node scripts/build-tokens.mjs && tsc && vite build && node scripts/prerender.mjs",
     "tokens": "node scripts/build-tokens.mjs",
     "preview": "vite preview"
   },

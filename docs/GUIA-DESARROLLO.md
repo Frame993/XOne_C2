@@ -6,7 +6,7 @@ Cómo añadir y cambiar páginas, secciones y animaciones sin romper la coherenc
 
 ## 1. Cómo funciona la web
 
-- **Una sola app** (`index.html` → `src/index.tsx`). La URL decide qué se pinta:
+- **Una sola app** (`index.html` → `src/index.tsx` → `src/App.tsx`). La URL decide qué se pinta:
   - `/` y `/en/` → `Home`.
   - `/slug/` y `/en/slug/` → `ContentPage` con la página de `PAGES[slug]`, o una noticia si el slug está en `BUILT_NEWS`.
   - Cualquier otra → `NotFound`.
@@ -16,6 +16,9 @@ Cómo añadir y cambiar páginas, secciones y animaciones sin romper la coherenc
   - `link(slug)` construye la ruta en el idioma actual.
   - `alternate(lang)` da la misma página en el otro idioma.
 - **Enlaces a páginas que aún no existen.** `link()` comprueba `BUILT_SLUGS` (`src/content/pages/slugs.ts`). Si el slug no está ahí, el enlace va a xone.es. Por eso **cada página nueva se registra en `slugs.ts`**, o sus enlaces seguirán saliendo a la web antigua.
+- **HTML generado en el build** (`scripts/prerender.mjs` + `src/prerender/entry-server.tsx`). Tras `vite build`, cada ruta (`["", ...BUILT_SLUGS]` × es/en) se renderiza con `react-dom/server` y se escribe en `dist/<ruta>/index.html` con su título, descripción, canónico, `hreflang` y Open Graph (de su `seo`), más `sitemap.xml`, `robots.txt` y `404.html`. En el navegador, `src/index.tsx` **hidrata** ese HTML; en `npm run dev` no hay HTML generado y la app se monta de cero.
+  - Dominio: variable `SITE_URL` (o `URL` de Netlify). Fuera de https://xone.es todo va con `noindex` salvo `SITE_INDEX=true`.
+  - Imagen para compartir: `OG_IMAGE` en `scripts/prerender.mjs`, o `seo.image` en una página.
 - **Tema.** La web va solo en oscuro (`<html data-theme="dark">` en `index.html`). No hay que escribir estilos «dark:»: los tokens ya resuelven el color.
 
 ## 2. Añadir una página de contenido
@@ -96,6 +99,8 @@ Reglas de los bloques:
    - piezas;
    - para quién;
    - qué mediremos.
+   
+   El bloque **«Así funciona ASDD en este caso»** no se escribe a mano: lo añade `withAsdd` (`src/content/pages/usos-asdd.ts`) justo antes de «Nuestras piezas» / «Our pieces». Entender y Mejorar salen del ciclo de la Home (`home.cycle`); Construir y Operar, de las frases de **XOneCode** y **XOne** de ese bloque de piezas (como celda con `lead`/`label` o como fila con `title`). Si falta el bloque o una de las dos frases, el build falla con un aviso.
 4. **Slug:** registrar `casos-de-uso-home/<slug>` en `slugs.ts`.
 
 ## 4. Noticias
@@ -108,11 +113,13 @@ Las noticias históricas no se reescriben.
 
 ## 5. Secciones de la Home
 
+Orden actual (revisión dic-2026, 3.1): Hero · cinta de logos · 01 Qué es ASDD · 02 Ciclo (con las cuatro piezas debajo, `CyclePieces`) · 03 Bucle · 04 Casos de uso · 05 Pruebas (`Proof` = casos de éxito + opiniones, sin índice propio) · evento · cierre · 06 FAQ. «Dos soluciones» y «Por qué XOne» salieron de la portada; su contenido sigue en `/xone-emm/` y `/asdd/`.
+
 `src/pages/Home.tsx` es una lista de secciones que siguen siempre la misma anatomía:
 
 ```tsx
 <GridSpacer />                                         // fila vacía entre secciones
-<SectionIndex n={3} total={TOTAL} label="Categoría" /> // fila «03 / 10 » CATEGORÍA»
+<SectionIndex n={3} total={TOTAL} label="Categoría" /> // fila «03 / 06 » CATEGORÍA»
 <Section id="ancla" label="Nombre accesible">
   <Heading eyebrow="Ángulo" title="El mensaje" accent="en cian" subtitle="Una frase." />
   <div className="xo-cells md:grid-cols-2"> … celdas … </div>
@@ -171,6 +178,7 @@ Reglas del estándar:
   - Los botones e iconos necesitan nombre accesible.
   - Las imágenes llevan `alt`; vacío si son decorativas.
 - **Logos de clientes:** en gris (`grayscale` + `dark:invert`). **No se recuperan los colores al pasar el ratón**: con la inversión, los colores de marca salen mal.
+- **Render igual en servidor y navegador (hidratación):** durante el render no se lee `window`, `document`, `localStorage`, `matchMedia`, `Math.random` ni la hora; eso va en `useEffect`/`useLayoutEffect`, y el estado inicial es el mismo en los dos lados (ver `useReducedMotion`). Los datos que la página necesita antes del primer render se cargan en `prepare()` de `entry-server.tsx` y antes de `hydrateRoot` en `src/index.tsx` (hoy, el cuerpo de las noticias).
 - **Comentarios:** en español y explicando el porqué.
 
 ## 8. Verificación antes de subir
@@ -186,10 +194,10 @@ Reglas del estándar:
 
    ```bash
    npm i -D playwright && npx playwright install chromium   # una sola vez
-   npm run dev                                              # en otra terminal
-   node scripts/audit.mjs http://localhost:5173
+   npm run build && npm run preview                         # en otra terminal (con el HTML generado)
+   node scripts/audit.mjs http://localhost:4173
    ```
 
-   El resultado debe ser «0 problemas».
+   El resultado debe ser «0 problemas». Mira también la consola de alguna página: un aviso `[hidratación]` indica que el HTML generado y el primer render del navegador no coinciden.
 4. **Voz:** si has cambiado textos, pasa el barrido de términos prohibidos de [GUIA-MARCA.md](GUIA-MARCA.md#7-comprobación-rápida).
 5. **Pendientes:** si algo queda pendiente del cliente, anótalo en `CONTENT_MAP.md` como `[PENDIENTE]`.

@@ -15,9 +15,10 @@ function useHead(title: string, description?: string) {
       el.setAttribute(attr, value);
     };
     if (description) set('meta[name="description"]', () => Object.assign(document.createElement("meta"), { name: "description" }), "content", description);
+    // los hreflang absolutos ya vienen en el HTML generado (scripts/prerender.mjs); en desarrollo se añaden aquí
     for (const l of ["es", "en"] as const) {
       const href = alternate(l);
-      if (!href.startsWith("/")) continue;
+      if (!href.startsWith("/") || document.head.querySelector(`link[rel="alternate"][hreflang="${l}"]`)) continue;
       set(`link[rel="alternate"][hreflang="${l}"]`, () => Object.assign(document.createElement("link"), { rel: "alternate", hreflang: l }), "href", href);
     }
   }, [title, description]);

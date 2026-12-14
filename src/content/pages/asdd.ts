@@ -132,7 +132,7 @@ export const asdd: Record<string, Page> = {
         { type: "cells", index: "Diferencias", eyebrow: "Por qué XOne", title: "Lo que", accent: "nos diferencia", cols: 3, items: diferenciales.es },
         { type: "chips", index: "Para quién", eyebrow: "Para quién", title: "Empresas con personas trabajando", accent: "fuera de la oficina", cols: 3, text: "Perfiles que deciden: dirección de operaciones, dirección de servicio técnico, dirección de logística, dirección de sistemas y dirección general.", items: paraQuien.es },
       ],
-      related: [{ label: "Casos de uso", desc: "Once soluciones reales con agentes", slug: "casos-de-uso-home", icon: "doc" }, ...pieceRelated("es").slice(0, 2)],
+      related: [{ label: "Casos de uso", desc: "Once casos de uso reales con agentes", slug: "casos-de-uso-home", icon: "doc" }, ...pieceRelated("es").slice(0, 2)],
       relatedTitle: { title: "Empieza por", accent: "un caso de uso" },
     },
     en: {
@@ -158,7 +158,7 @@ export const asdd: Record<string, Page> = {
         { type: "cells", index: "Differences", eyebrow: "Why XOne", title: "What", accent: "sets us apart", cols: 3, items: diferenciales.en },
         { type: "chips", index: "Who it is for", eyebrow: "Who it is for", title: "Companies with people working", accent: "outside the office", cols: 3, text: "Decision-makers: heads of operations, technical service, logistics, IT and general management.", items: paraQuien.en },
       ],
-      related: [{ label: "Use cases", desc: "Eleven real solutions with agents", slug: "casos-de-uso-home", icon: "doc" }, ...pieceRelated("en").slice(0, 2)],
+      related: [{ label: "Use cases", desc: "Eleven real use cases with agents", slug: "casos-de-uso-home", icon: "doc" }, ...pieceRelated("en").slice(0, 2)],
       relatedTitle: { title: "Start with", accent: "a use case" },
     },
   },
@@ -195,7 +195,7 @@ export const asdd: Record<string, Page> = {
       hero: { title: "NappAI", accent: "decide y orquesta", lead: "El motor de agentes de IA propio: cruza datos, aplica reglas, conecta sistemas y actúa.", labels: ["Datos", "Reglas", "Sistemas", "Acción"], secondary: { label: "Descubrir ASDD", slug: "asdd" } },
       blocks: [
         { type: "intro", lead: "NappAI Voice escucha, NappAI piensa,", accent: "XOne ejecuta y XOneCode construye y mejora.", text: ["Los agentes de NappAI cruzan datos y actúan (asignar, avisar, escalar) mientras la aplicación trabaja en la calle.", "Lo que ocurre en la operación vuelve a los agentes, que detectan dónde se atasca el proceso y proponen cambios en la solución. La persona decide qué cambios se aplican."] },
-        { type: "cells", index: "En la operación", eyebrow: "NappAI en los casos de uso", title: "Lo que hace NappAI", accent: "en cada solución", cols: 3, items: usosCells("nappai", "es") },
+        { type: "cells", index: "En la operación", eyebrow: "NappAI en los casos de uso", title: "Lo que hace NappAI", accent: "en cada caso", cols: 3, items: usosCells("nappai", "es") },
       ],
       related: pieceRelated("es").filter((r) => r.slug !== "nappai"), relatedTitle: { title: "Las otras", accent: "piezas de ASDD" },
     },
@@ -205,7 +205,7 @@ export const asdd: Record<string, Page> = {
       hero: { title: "NappAI", accent: "decides and orchestrates", lead: "Our own AI agent engine: it cross-checks data, applies rules, connects systems and acts.", labels: ["Data", "Rules", "Systems", "Action"], secondary: { label: "Discover ASDD", slug: "asdd" } },
       blocks: [
         { type: "intro", lead: "NappAI Voice listens, NappAI thinks,", accent: "XOne executes and XOneCode builds and improves.", text: ["NappAI agents cross-check data and act (assign, notify, escalate) while the application works in the field.", "What happens in the operation flows back to the agents, which detect where the process gets stuck and propose changes to the solution. The person decides which changes are applied."] },
-        { type: "cells", index: "In operation", eyebrow: "NappAI in the use cases", title: "What NappAI does", accent: "in each solution", cols: 3, items: usosCells("nappai", "en") },
+        { type: "cells", index: "In operation", eyebrow: "NappAI in the use cases", title: "What NappAI does", accent: "in each case", cols: 3, items: usosCells("nappai", "en") },
       ],
       related: pieceRelated("en").filter((r) => r.slug !== "nappai"), relatedTitle: { title: "The other", accent: "pieces of ASDD" },
     },
@@ -220,7 +220,7 @@ export const asdd: Record<string, Page> = {
       blocks: [
         { type: "intro", lead: "De la calle a la conversación:", accent: "el sentido más difícil de copiar.", text: ["Casi todo el mercado de voz trabaja con llamadas que entran. Que un hecho en la calle desencadene una conversación solo es posible si la misma plataforma está en el móvil del trabajador.", "Un repartidor no encuentra a nadie en casa y pulsa un botón en la app. El agente de voz llama al destinatario, acuerda una alternativa y la ruta se actualiza."] },
         { type: "rows", index: "Bucle", eyebrow: "El bucle cerrado", title: "Lo que se acuerda por teléfono", accent: "se ejecuta en la calle", items: bucle.es },
-        { type: "cells", index: "En la operación", eyebrow: "NappAI Voice en los casos de uso", title: "Lo que hace NappAI Voice", accent: "en cada solución", cols: 3, items: usosCells("voice", "es") },
+        { type: "cells", index: "En la operación", eyebrow: "NappAI Voice en los casos de uso", title: "Lo que hace NappAI Voice", accent: "en cada caso", cols: 3, items: usosCells("voice", "es") },
       ],
       related: pieceRelated("es").filter((r) => r.slug !== "nappai-voice"), relatedTitle: { title: "Las otras", accent: "piezas de ASDD" },
     },
@@ -231,7 +231,7 @@ export const asdd: Record<string, Page> = {
       blocks: [
         { type: "intro", lead: "From the street to the conversation:", accent: "the direction that is hardest to copy.", text: ["Almost the whole voice market works with inbound calls. An event in the street triggering a conversation is only possible if the same platform is on the worker's phone.", "A delivery driver finds nobody at home and taps a button in the app. The voice agent calls the recipient, agrees an alternative and the route is updated."] },
         { type: "rows", index: "Loop", eyebrow: "The closed loop", title: "What is agreed on the phone", accent: "is executed in the street", items: bucle.en },
-        { type: "cells", index: "In operation", eyebrow: "NappAI Voice in the use cases", title: "What NappAI Voice does", accent: "in each solution", cols: 3, items: usosCells("voice", "en") },
+        { type: "cells", index: "In operation", eyebrow: "NappAI Voice in the use cases", title: "What NappAI Voice does", accent: "in each case", cols: 3, items: usosCells("voice", "en") },
       ],
       related: pieceRelated("en").filter((r) => r.slug !== "nappai-voice"), relatedTitle: { title: "The other", accent: "pieces of ASDD" },
     },
@@ -241,20 +241,20 @@ export const asdd: Record<string, Page> = {
   "casos-de-uso-home": {
     es: {
       group: G.usos,
-      seo: { title: "Casos de uso: soluciones con agentes de IA | XOne", description: "Once soluciones en las que XOne, XOneCode, NappAI y NappAI Voice trabajan como un solo sistema: de la conversación a la calle y de la calle a la conversación." },
+      seo: { title: "Casos de uso con agentes de IA | XOne", description: "Once casos de uso en los que XOne, XOneCode, NappAI y NappAI Voice trabajan como un solo sistema: de la conversación a la calle y de la calle a la conversación." },
       hero: { title: "Casos", accent: "de uso", lead: "Empieza por un caso de uso. Te enseñamos cómo funciona con tu proceso.", labels: ["NappAI Voice", "NappAI", "XOne", "XOneCode"], secondary: { label: "Descubrir ASDD", slug: "asdd" } },
       blocks: [
-        { type: "cells", index: "Soluciones", eyebrow: "Once casos de uso", title: "La llamada, la decisión", accent: "y la ejecución en campo", cols: 3, items: usos.map((u) => ({ label: `${u.n} · ${u.es.sector}`, icon: u.icon, lead: u.es.name + ".", text: u.es.lead, link: { label: "Ver el caso de uso", slug: usoSlug(u) } })) },
+        { type: "cells", index: "Catálogo", eyebrow: "Once casos de uso", title: "La llamada, la decisión", accent: "y la ejecución en campo", cols: 3, items: usos.map((u) => ({ label: `${u.n} · ${u.es.sector}`, icon: u.icon, lead: u.es.name + ".", text: u.es.lead, link: { label: "Ver el caso de uso", slug: usoSlug(u) } })) },
         { type: "chips", index: "Sectores", eyebrow: "Para quién", title: "Empresas con personas trabajando", accent: "fuera de la oficina", cols: 3, items: paraQuien.es },
       ],
       related: [{ label: "ASDD", desc: "Agent Self-Driven Development Platform", slug: "asdd", icon: "sparkle" }, { label: "Casos de éxito", desc: "Proyectos reales de nuestros clientes", slug: "casos-de-exito-xone", icon: "award" }, { label: "Contacto", desc: "Solicitar una demo", slug: "contacto", icon: "mail" }],
     },
     en: {
       group: G.usos,
-      seo: { title: "Use cases: solutions with AI agents | XOne", description: "Eleven solutions in which XOne, XOneCode, NappAI and NappAI Voice work as a single system: from the conversation to the street and from the street to the conversation." },
+      seo: { title: "Use cases with AI agents | XOne", description: "Eleven use cases in which XOne, XOneCode, NappAI and NappAI Voice work as a single system: from the conversation to the street and from the street to the conversation." },
       hero: { title: "Use", accent: "cases", lead: "Start with a use case. We'll show you how it works with your process.", labels: ["NappAI Voice", "NappAI", "XOne", "XOneCode"], secondary: { label: "Discover ASDD", slug: "asdd" } },
       blocks: [
-        { type: "cells", index: "Solutions", eyebrow: "Eleven use cases", title: "The call, the decision", accent: "and field execution", cols: 3, items: usos.map((u) => ({ label: `${u.n} · ${u.en.sector}`, icon: u.icon, lead: u.en.name + ".", text: u.en.lead, link: { label: "See the use case", slug: usoSlug(u) } })) },
+        { type: "cells", index: "Catalogue", eyebrow: "Eleven use cases", title: "The call, the decision", accent: "and field execution", cols: 3, items: usos.map((u) => ({ label: `${u.n} · ${u.en.sector}`, icon: u.icon, lead: u.en.name + ".", text: u.en.lead, link: { label: "See the use case", slug: usoSlug(u) } })) },
         { type: "chips", index: "Sectors", eyebrow: "Who it is for", title: "Companies with people working", accent: "outside the office", cols: 3, items: paraQuien.en },
       ],
       related: [{ label: "ASDD", desc: "Agent Self-Driven Development Platform", slug: "asdd", icon: "sparkle" }, { label: "Success stories", desc: "Real projects from our customers", slug: "casos-de-exito-xone", icon: "award" }, { label: "Contact", desc: "Request a demo", slug: "contacto", icon: "mail" }],

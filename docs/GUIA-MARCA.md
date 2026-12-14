@@ -12,17 +12,17 @@ Para quien escribe textos o diseña piezas: web, presentaciones, redes, emails, 
 
 A esa forma de trabajar la llamamos **Agent Self-Driven Development Platform (ASDD)**.
 - El nombre completo no se traduce.
-- Si hace falta glosarlo en español: «plataforma de desarrollo autodirigido por agentes».
+- Si hace falta glosarlo en español: «plataforma de desarrollo autodirigido por agentes» (en la web: menú Soluciones y página del evento; en el hero no, para que ES y EN se vean igual).
 
 ## 2. Frases aprobadas (úsalas tal cual)
 
 | Uso | Texto | Fuente |
 |---|---|---|
-| Titular principal | La plataforma donde los agentes **hacen avanzar tu operación** | Visión 12.2 (alternativo 3) |
-| Titulares alternativos | Agentes que entienden tu operación y construyen la solución que necesita · Software que se construye, se opera y se mejora con agentes · De la llamada a la calle, sin nadie haciendo de pegamento | Visión 12.2 |
-| Las piezas en una línea | NappAI Voice escucha, NappAI piensa, XOne ejecuta y XOneCode construye y mejora. | Visión 5 |
+| Titular principal | La plataforma que necesitas, **con agentes de IA que entienden tu operación** | Revisión dic-2026 (2.1) |
+| Subtítulo del inicio | Agentes de IA propios que entienden tu proceso, construyen la app a medida y la ponen a trabajar en la calle. Tú decides. | Revisión dic-2026 (2.1) |
+| Titulares alternativos | La plataforma donde los agentes hacen avanzar tu operación · Agentes que entienden tu operación y construyen la solución que necesita · Software que se construye, se opera y se mejora con agentes · De la llamada a la calle, sin nadie haciendo de pegamento | Visión 12.2 |
+| Las piezas en una línea | NappAI Voice escucha, NappAI piensa, XOne ejecuta y XOneCode construye y mejora. (Solo en «Las cuatro piezas», no en el inicio.) | Visión 5 |
 | El ciclo en una línea | Entender, construir, operar y mejorar, en un ciclo que mueven los agentes y dirigen las personas. | Visión 4 |
-| Firma | La experiencia que conoces, con la IA que necesitas. | Visión 12.2 |
 | Qué es ASDD | Una plataforma donde agentes de IA propios entienden tu proceso, desarrollan la solución y la hacen funcionar en campo. Más de 20 años de operación real, ahora con agentes. | Visión 12.3 |
 | Para clientes actuales | Lo que ya funciona sigue funcionando, y ahora puede sumar agentes. | Visión 10 |
 | Diferencial | De la conversación a la calle, y de la calle a la conversación. | Visión 6 |
@@ -50,7 +50,7 @@ El inglés de cada frase ya está en `src/content/site.en.ts`. Úsalo en lugar d
 ⚠ «Mejorar» está **pendiente de validar con producto**. Descríbelo solo con el texto de la tabla, sin prometer más.
 
 **Dos soluciones:**
-- **ASDD**: el mensaje principal.
+- **ASDD**: la nueva plataforma (en la web, nunca «mensaje principal»: es una nota interna).
 - **XOne EMM**: la movilidad empresarial que agrupa los productos anteriores y es la base de ASDD.
 
 **Para quién:**

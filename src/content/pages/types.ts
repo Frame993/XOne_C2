@@ -52,7 +52,8 @@ export type GroupKey = (typeof G)[keyof typeof G];
 export type PageDoc = {
   /** Grupo al que pertenece (miga de pan y «sigue explorando»). Usar `G.<grupo>`. */
   group: GroupKey;
-  seo: { title: string; description: string };
+  /** `image`: imagen para compartir propia (ruta bajo public/); si falta, la común. */
+  seo: { title: string; description: string; image?: string };
   hero: { title: string; accent?: string; lead: string; labels?: [string, string, string, string]; secondary?: PageLink; /** `false` quita el botón de contacto (p. ej. en la propia página de contacto) */ primary?: false };
   /** `false` quita el CTA final. */
   cta?: false;

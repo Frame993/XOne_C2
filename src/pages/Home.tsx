@@ -8,14 +8,15 @@ import { usos, usoSlug } from "../content/usos";
 import * as C from "../content/xone";
 import { DotMatrix, FrameSection, FullLine, GRID_STEP, GridCanvas, Orbit, useReducedMotion, GridSpacer, Marquee, Reveal } from "../components/fx";
 
-const TOTAL = 10;
+// secciones con índice: Qué es ASDD · Ciclo (con las piezas) · Bucle · Casos de uso · Pruebas · FAQ (revisión dic-2026, 3.1)
+const TOTAL = 6;
 
 /**
  * Órbita del hero: las cuatro piezas (anillo medio, con nombre) y los 11 casos de uso (anillo exterior) giran
  * despacio alrededor de ASDD. Sustituye al buscador falso: sin texto que leer, se entiende de un vistazo.
  */
 function HeroOrbit() {
-  // en el orden del subtítulo: NappAI Voice, NappAI, XOne, XOneCode
+  // en el orden de «Las cuatro piezas»: NappAI Voice, NappAI, XOne, XOneCode
   const p = [3, 2, 0, 1].map((i) => C.home.pieces.items[i]);
   return (
     <Orbit
@@ -72,7 +73,6 @@ function Hero() {
             <Button href={h.primary.href} size="lg" iconRight="arrow">{h.primary.label}</Button>
             <Button href={h.secondary.href} size="lg" variant="ghost">{h.secondary.label}</Button>
           </Reveal>
-          <Reveal delay={2} as="p" className="type-body-sm text-fg-muted">{h.signature}</Reveal>
           <Reveal delay={3} className="relative flex w-full justify-center">
             <div className="relative z-10 flex w-full justify-center"><HeroOrbit /></div>
           </Reveal>
@@ -97,7 +97,7 @@ function Logos() {
       <Marquee label={t("Logotipos de clientes", "Customer logos")} duration={70} className="xo-curvy">
         {C.clients.map((c) => (
           <div key={c.name} className="group relative flex h-24 w-44 shrink-0 items-center justify-center border-r border-line-faint px-6">
-            <ImgOrPlaceholder src={c.src} alt={c.name} note={c.name} className="h-8 w-auto max-w-32 object-contain opacity-70 grayscale transition-[opacity,filter] duration-(--xo-duration-base) group-hover:opacity-100 dark:invert" />
+            <ImgOrPlaceholder src={c.src} alt={t(`Logo de ${c.name}`, `${c.name} logo`)} note={c.name} className="h-8 w-auto max-w-32 object-contain opacity-70 grayscale transition-[opacity,filter] duration-(--xo-duration-base) group-hover:opacity-100 dark:invert" />
             <span aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-(--xo-duration-slow) ease-(--xo-easing-out) group-hover:scale-x-100" />
           </div>
         ))}
@@ -129,7 +129,7 @@ function WhatIsASDD() {
   );
 }
 
-/** 12.4 · El ciclo en cuatro momentos (celdas numeradas, con escena de cada momento). */
+/** 12.4 · El ciclo en cuatro momentos (celdas numeradas, con escena de cada momento), con las cuatro piezas debajo (12.5, fundidas aquí por la revisión 3.1). */
 const CYCLE_SCENES = [ASDD_SCENES.understand, ASDD_SCENES.build, ASDD_SCENES.operate, ASDD_SCENES.improve];
 function Cycle() {
   const c = C.home.cycle;
@@ -166,34 +166,35 @@ function Cycle() {
             );
           })}
         </div>
+        <CyclePieces />
       </Section>
     </>
   );
 }
 
-/** 12.5 · Las cuatro piezas (rejilla de tarjetas enlazadas). */
-function Pieces() {
+/** 12.5 · Las cuatro piezas, dentro del ciclo: la frase de los cuatro verbos (su único sitio en la portada) y una fila compacta enlazada. */
+function CyclePieces() {
   const p = C.home.pieces;
   return (
     <>
-      <GridSpacer />
-      <SectionIndex n={3} total={TOTAL} label={p.eyebrow} />
-      <Section id="piezas" label={p.eyebrow}>
-        <Heading eyebrow={p.eyebrow} title={p.title} accent={p.accent} />
-        <ul className="xo-cells md:grid-cols-2 lg:grid-cols-4">
-          {p.items.map((it, i) => (
-            <Reveal as="li" key={it.title} delay={i}>
-              <a href={it.href} className="group flex h-full flex-col gap-4 p-7 transition-colors duration-(--xo-duration-base) hover:bg-surface">
-                <IconTile icon={it.icon} size="md" tone="neutral" className="group-hover:border-accent-border group-hover:bg-accent-subtle group-hover:text-accent-subtle-fg" />
+      <Reveal className="border-b border-line-faint px-7 py-10 text-center md:px-10">
+        <p className="mb-3 type-overline text-fg-muted">{p.eyebrow}</p>
+        <p className="mx-auto max-w-3xl text-balance type-title-sm text-fg">{p.title} <span className="text-fg-accent-display">{p.accent}</span>.</p>
+      </Reveal>
+      <ul id="piezas" className="xo-cells sm:grid-cols-2 lg:grid-cols-4">
+        {p.items.map((it, i) => (
+          <Reveal as="li" key={it.title} delay={i}>
+            <a href={it.href} className="group flex h-full flex-col gap-3 p-6 transition-colors duration-(--xo-duration-base) hover:bg-surface md:p-7">
+              <span className="flex items-center gap-3">
+                <IconTile icon={it.icon} tone="neutral" className="group-hover:border-accent-border group-hover:bg-accent-subtle group-hover:text-accent-subtle-fg" />
                 <span className="type-overline text-fg-accent">{it.role}</span>
-                <h3 className="type-item text-fg">{it.title}</h3>
-                <p className="flex-1 type-body-sm text-fg-muted">{it.text}</p>
-                <span className="inline-flex items-center gap-1 type-label text-link">{t("Conocer", "Discover")} {it.title}<Icon name="chevron" size={14} className="transition-transform group-hover:translate-x-0.5" /></span>
-              </a>
-            </Reveal>
-          ))}
-        </ul>
-      </Section>
+              </span>
+              <h3 className="type-item text-fg">{it.title}</h3>
+              <span className="mt-auto inline-flex items-center gap-1 type-label text-link">{t("Conocer", "Discover")} {it.title}<Icon name="chevron" size={14} className="transition-transform group-hover:translate-x-0.5" /></span>
+            </a>
+          </Reveal>
+        ))}
+      </ul>
     </>
   );
 }
@@ -205,7 +206,7 @@ function Loop() {
   return (
     <>
       <GridSpacer />
-      <SectionIndex n={4} total={TOTAL} label={l.eyebrow} />
+      <SectionIndex n={3} total={TOTAL} label={l.eyebrow} />
       <Section id="bucle" label={l.eyebrow}>
         <Heading eyebrow={l.eyebrow} title={l.title} accent={l.accent} subtitle={l.subtitle} />
         <div className="xo-cells md:grid-cols-2">
@@ -228,39 +229,13 @@ function Loop() {
   );
 }
 
-/** 12.7 · Dos soluciones, lado a lado. */
-function Solutions() {
-  const s = C.home.solutions;
-  return (
-    <>
-      <GridSpacer />
-      <SectionIndex n={5} total={TOTAL} label={s.eyebrow} />
-      <Section id="soluciones" label={s.eyebrow}>
-        <Heading eyebrow={s.eyebrow} title={s.title} accent={s.accent} subtitle={s.subtitle} />
-        <div className="xo-cells md:grid-cols-2">
-          {s.items.map((it, i) => (
-            <Reveal key={it.title} delay={i}>
-              <a href={it.href} className={cn("group flex h-full flex-col gap-4 p-7 transition-colors duration-(--xo-duration-base) md:p-10", i === 0 ? "bg-(--xo-color-signal-bg) text-(--xo-color-signal-fg) hover:bg-(--xo-color-signal-surface)" : "hover:bg-surface")}>
-                <span className={cn("type-overline", i === 0 ? "" : "text-fg-muted")}>{it.tag}</span>
-                <h3 className={cn("text-balance type-title-sm", i === 0 ? "" : "text-fg")}>{it.title}</h3>
-                <p className={cn("flex-1 type-body", i === 0 ? "" : "text-fg-secondary")}>{it.text}</p>
-                <span className={cn("inline-flex items-center gap-1 type-label", i === 0 ? "" : "text-link")}>{it.cta}<Icon name="arrow" size={14} className="transition-transform group-hover:translate-x-0.5" /></span>
-              </a>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
-    </>
-  );
-}
-
 /** 12.8 · Los 11 casos de uso. */
 function UseCases() {
   const u = C.home.usos;
   return (
     <>
       <GridSpacer />
-      <SectionIndex n={6} total={TOTAL} label={u.eyebrow} />
+      <SectionIndex n={4} total={TOTAL} label={u.eyebrow} />
       <Section id="casos-de-uso" label={u.eyebrow}>
         <Heading eyebrow={u.eyebrow} title={u.title} accent={u.accent} />
         <ul className="xo-cells md:grid-cols-2 lg:grid-cols-3">
@@ -282,31 +257,6 @@ function UseCases() {
             <a href={u.allHref} className="group flex h-full min-h-40 items-center justify-center gap-2 p-7 type-label text-link transition-colors hover:bg-surface">{u.all}<Icon name="arrow" size={14} className="transition-transform group-hover:translate-x-0.5" /></a>
           </li>
         </ul>
-      </Section>
-    </>
-  );
-}
-
-/** 12.9 · Por qué XOne: los cinco diferenciales. */
-function WhyXOne() {
-  const w = C.home.why;
-  return (
-    <>
-      <GridSpacer />
-      <SectionIndex n={7} total={TOTAL} label={w.eyebrow} />
-      <Section id="por-que-xone" label={w.eyebrow}>
-        <Heading eyebrow={w.eyebrow} title={w.title} accent={w.accent} />
-        <ol className="xo-cells md:grid-cols-2 lg:grid-cols-3">
-          {w.items.map((it, i) => (
-            <Reveal as="li" key={it.lead} delay={i % 3} className="flex flex-col gap-4 p-7 md:p-10">
-              <span aria-hidden className="font-mono text-xs text-fg-muted">0{i + 1}</span>
-              <CardLead lead={it.lead}>{it.text}</CardLead>
-            </Reveal>
-          ))}
-          <li>
-            <a href={C.home.what.link.href} className="group flex h-full min-h-40 items-center justify-center gap-2 p-7 type-label text-link transition-colors hover:bg-surface">{C.home.what.link.label}<Icon name="arrow" size={14} className="transition-transform group-hover:translate-x-0.5" /></a>
-          </li>
-        </ol>
       </Section>
     </>
   );
@@ -360,14 +310,26 @@ function useLogoFlips(names: string[]) {
 
 const CASE_NAMES = C.cases.map((c) => c.name);
 
+/** «Pruebas» (revisión dic-2026, 2.2 + 3.1): casos de éxito y, debajo, las opiniones, en una sola sección con índice.
+ *  [PENDIENTE] demo de Calidad Pascual (vídeo, portada, subtítulos y texto): iría aquí, antes de los casos, cuando llegue. */
+function Proof() {
+  return (
+    <>
+      <Cases />
+      <Testimonials />
+    </>
+  );
+}
+
 function Cases() {
   const { ref, shown, bind } = useLogoFlips(CASE_NAMES);
+  const pr = C.home.proof;
   return (
     <>
       <GridSpacer />
-      <SectionIndex n={8} total={TOTAL} label={t("Clientes", "Customers")} />
-      <Section id="casos" label={t("Casos de éxito", "Success stories")}>
-        <Heading eyebrow={t("Casos de éxito", "Success stories")} title={t("Clientes", "Customers")} accent={t("en producción", "in production")} subtitle={t("Carsharing, subestaciones eléctricas, fuerza de campo, estacionamiento regulado, mantenimiento, transporte, distribución farmacéutica y prevención de riesgos.", "Carsharing, electrical substations, field forces, regulated parking, maintenance, transport, pharmaceutical distribution and risk prevention.")} />
+      <SectionIndex n={5} total={TOTAL} label={pr.index} />
+      <Section id="casos" label={pr.index}>
+        <Heading eyebrow={pr.eyebrow} title={pr.title} accent={pr.accent} subtitle={pr.subtitle} />
         <ul ref={ref} {...bind} className="xo-cells grid-cols-2 lg:grid-cols-4">
           {C.cases.map((c, i) => {
             const logo = CASE_LOGO[c.name], on = shown.includes(c.name);
@@ -383,7 +345,7 @@ function Cases() {
                   {/* logo de la empresa, sólo en reposo */}
                   {logo && (
                     <span aria-hidden className={cn("pointer-events-none absolute inset-0 flex items-center justify-center transition-[opacity,filter] duration-1000 ease-(--xo-easing-in-out)", on ? "opacity-100 blur-0 delay-300" : "opacity-0 blur-[2px]")}>
-                      <img src={logo} alt="" loading="lazy" className="h-8 w-auto max-w-[55%] object-contain opacity-60 grayscale dark:invert" />
+                      <img src={logo} alt={t(`Logo de ${c.name}`, `${c.name} logo`)} loading="lazy" className="h-8 w-auto max-w-[55%] object-contain opacity-60 grayscale dark:invert" />
                     </span>
                   )}
                 </a>
@@ -444,8 +406,7 @@ function Testimonials() {
   const q = items[i];
   return (
     <>
-      <GridSpacer />
-      <SectionIndex n={9} total={TOTAL} label={t("Opiniones", "Reviews")} />
+      {/* sin índice ni separador propios: es la segunda parte de «Pruebas» */}
       <Section label={t("Opiniones de clientes", "Customer reviews")}>
         <Heading eyebrow={t("Testimonios", "Testimonials")} title={t("Lo que dicen", "What our")} accent={t("nuestros clientes", "customers say")} />
         <div ref={ref} className="xo-cells lg:grid-cols-[1.7fr_1fr]" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
@@ -498,7 +459,7 @@ function FAQ() {
   return (
     <>
       <GridSpacer />
-      <SectionIndex n={10} total={TOTAL} label="FAQ" />
+      <SectionIndex n={6} total={TOTAL} label="FAQ" />
       <Section id="faq" label={`${f.title} ${f.accent}`} className="grid lg:grid-cols-[1fr_1.6fr]">
         <div className="border-b border-line-faint px-7 py-16 lg:border-r">
           <SectionHeading align="left" eyebrow={f.eyebrow} title={f.title} accent={f.accent} subtitle={f.subtitle} />
@@ -522,19 +483,15 @@ function FAQ() {
 
 export function Home() {
   return (
-    <SiteLayout title="XOne · Agent Self-Driven Development Platform" description={C.hero.subtitle}>
+    <SiteLayout title={C.home.seo.title} description={C.home.seo.description}>
       <Hero />
       <Logos />
       <WhatIsASDD />
       <Cycle />
-      <Pieces />
       <Loop />
-      <Solutions />
       <UseCases />
+      <Proof />
       <EventBand />
-      <WhyXOne />
-      <Cases />
-      <Testimonials />
       <CTA />
       <FAQ />
     </SiteLayout>

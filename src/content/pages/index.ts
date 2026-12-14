@@ -9,11 +9,12 @@ import { asdd } from "./asdd";
 import { usosA } from "./usos-a";
 import { usosB } from "./usos-b";
 import { usosC } from "./usos-c";
+import { withAsdd } from "./usos-asdd";
 import { BUILT_SLUGS, SPECIAL_SLUGS } from "./slugs";
 import { BUILT_NEWS } from "../news/meta";
 
 /** Todas las páginas de contenido por slug (se amplía en cada lote). */
-export const PAGES: Record<string, Page> = { ...plataforma, ...productos, ...soluciones, ...casos, ...empresa, ...recursos, ...asdd, ...usosA, ...usosB, ...usosC };
+export const PAGES: Record<string, Page> = { ...plataforma, ...productos, ...soluciones, ...casos, ...empresa, ...recursos, ...asdd, ...withAsdd({ ...usosA, ...usosB, ...usosC }) };
 
 // cada slug construido debe tener su página y viceversa
 if (import.meta.env.DEV) {

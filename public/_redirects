@@ -1,3 +1,3 @@
-# Todas las rutas (/slug/, /en/slug/) las resuelve index.html en el navegador.
-# Los archivos que existen (styleguide.html, assets, brand) se sirven tal cual.
-/*    /index.html    200
+# Cada ruta tiene su HTML generado por scripts/prerender.mjs (dist/<slug>/index.html, dist/en/<slug>/index.html);
+# Netlify sirve primero los archivos que existen, así que solo las URL inexistentes llegan aquí → 404 de verdad.
+/*    /404.html    404

@@ -97,13 +97,14 @@ Informe completo: `tokens/contrast-report.md` (33 pares, todos ✅).
 |---|---|---|---|
 | 01 | Qué es ASDD | Qué es ASDD | Una plataforma donde agentes de IA propios… |
 | 02 | El ciclo ASDD | El ciclo ASDD | Entender, construir, operar y mejorar… |
-| 03 | Las cuatro piezas | Las cuatro piezas | NappAI Voice escucha, NappAI piensa… |
-| 04 | El bucle cerrado | El bucle cerrado | De la conversación a la calle… |
-| 05–07 | Dos soluciones · Casos de uso · Por qué XOne | (ídem) | ver `home` en `site.es.ts` |
-| 08 | Clientes | Casos de éxito | Clientes en producción |
-| 09 | Opiniones | Testimonios | Lo que dicen nuestros clientes |
+| 02 (debajo) | — | Las cuatro piezas | NappAI Voice escucha, NappAI piensa… (dentro del ciclo) |
+| 03 | El bucle cerrado | El bucle cerrado | De la conversación a la calle… |
+| 04 | En la operación | En la operación | Once casos de uso, de la llamada a la calle |
+| 05 | Pruebas | Casos de éxito | La base: más de 20 años en producción con XOne EMM |
+| 05 (debajo) | — | Testimonios | Lo que dicen nuestros clientes |
+| Evento | — | Próximamente | Presentamos la nueva etapa de XOne en Valencia |
 | CTA | — | Contacto | Empieza por un caso de uso |
-| 10 | FAQ | Antes de empezar | Preguntas frecuentes |
+| 06 | FAQ | Antes de empezar | Preguntas frecuentes |
 | Pie | Pie de página (sin número) | — | — |
 
 **Titulares responsive:** `type-title-sm md:type-title-md lg:type-title` (32 → 40 → 52). Subtítulo: `type-body md:type-lead`.

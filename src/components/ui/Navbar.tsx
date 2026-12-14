@@ -15,7 +15,8 @@ export type NavMenu = { label: string; items: NavItem[]; caseIndex?: number; fea
 export type NavCase = { name: string; sector: string; href: string };
 
 export function ThemeToggle() {
-  const [dark, setDark] = useState(() => typeof document !== "undefined" && document.documentElement.dataset.theme === "dark");
+  // en el HTML generado (sin document) se asume oscuro, que es el tema de index.html → misma salida al hidratar
+  const [dark, setDark] = useState(() => typeof document === "undefined" || document.documentElement.dataset.theme === "dark");
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
     try { localStorage.setItem("xo-theme", dark ? "dark" : "light"); } catch { /* almacenamiento no disponible */ }

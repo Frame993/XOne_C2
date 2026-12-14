@@ -13,7 +13,7 @@ export function Logos({ b }: { b: Extract<Block, { type: "logos" }> }) {
     <ul className={cn("xo-cells grid-cols-2 sm:grid-cols-3", cols === 4 && "lg:grid-cols-4", cols === 6 && "lg:grid-cols-6")}>
       {b.items.map((l, i) => (
         <Reveal as="li" key={l.name} delay={i % 3} className="group relative flex h-32 items-center justify-center px-6">
-          <ImgOrPlaceholder src={l.src} alt={l.name} note={l.name}
+          <ImgOrPlaceholder src={l.src} alt={t(`Logo de ${l.name}`, `${l.name} logo`)} note={l.name}
             className={cn("max-h-12 w-auto max-w-[70%] object-contain transition-[opacity,filter] duration-(--xo-duration-base)", b.color ? "" : "opacity-70 grayscale group-hover:opacity-100 dark:invert")} />
           {!b.color && <span aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-(--xo-duration-slow) ease-(--xo-easing-out) group-hover:scale-x-100" />}
         </Reveal>

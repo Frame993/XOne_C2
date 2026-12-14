@@ -14,7 +14,7 @@ export const announcement = { badge: "Evento", text: "Presentamos la nueva etapa
 /** Todos los grupos de páginas: los visibles en el menú y los antiguos (fuera del menú, pero con migas y relacionados). */
 export const groups: Record<GroupKey | "casos-de-exito", NavMenu> = {
   soluciones: { label: "Soluciones", items: [
-    { label: "ASDD", tag: "IA", desc: "Agent Self-Driven Development Platform", href: link("asdd"), icon: "sparkle" },
+    { label: "ASDD", tag: "IA", desc: "Plataforma de desarrollo autodirigido por agentes", href: link("asdd"), icon: "sparkle" },
     { label: "XOne EMM", desc: "La solución de movilidad empresarial, base de ASDD", href: link("xone-emm"), icon: "phone" },
   ] },
   productos: { label: "Productos", items: [
@@ -34,6 +34,8 @@ export const groups: Record<GroupKey | "casos-de-exito", NavMenu> = {
     { label: "Noticias", desc: "Novedades de XOne", href: link("noticias"), icon: "news" },
     { label: "Certificaciones", desc: "ENS e ISO/IEC 27001", href: link("certificaciones"), icon: "shield" },
     { label: "Financiación europea", desc: "Proyectos cofinanciados por la UE", href: link("financiacion-europea"), icon: "euro" },
+    // revisión dic-2026 (2.5): acceso a partners; lleva a la página actual del programa hasta que llegue el texto de «Para partners» [PENDIENTE]
+    { label: "Para partners", desc: "Únete a la red de partners XOne", href: link("hazte-partner-xone"), icon: "handshake" },
     { label: "Wiki", desc: "Guías y documentación técnica", href: "https://xoneisp.com/xonedocs/", icon: "book" },
   ] },
   "plataforma": { label: "Plataforma XOne", items: [
@@ -99,11 +101,10 @@ export const nav = {
 export const hero = {
   // Mensaje ASDD: documento de visión v1 (nov-2026), apartado 12.2
   eyebrow: "Agent Self-Driven Development Platform",
-  // titular alternativo 3 del apartado 12.2 + frase del apartado 5 (más corto, en línea con la competencia: H1 de 4–9 palabras)
-  title: "La plataforma donde los agentes",
-  accent: "hacen avanzar tu operación",
-  subtitle: "NappAI Voice escucha, NappAI piensa, XOne ejecuta y XOneCode construye y mejora. Tú decides.",
-  signature: "La experiencia que conoces, con la IA que necesitas.",
+  // titular y subtítulo: revisión dic-2026, 2.1 (la frase de los cuatro verbos queda en «Las cuatro piezas»)
+  title: "La plataforma que necesitas,",
+  accent: "con agentes de IA que entienden tu operación",
+  subtitle: "Agentes de IA propios que entienden tu proceso, construyen la app a medida y la ponen a trabajar en la calle. Tú decides.",
   primary: { label: "Solicitar una demo", href: link("contacto") },
   secondary: { label: "Descubrir ASDD", href: link("asdd") },
   // el ciclo ASDD, en las cuatro esquinas del marco del hero
@@ -149,11 +150,11 @@ export const eventPage = {
   badge: "Próximamente",
   title: "Presentamos la nueva etapa de XOne",
   accent: "en Valencia.",
-  topic: "Agent Self-Driven Development Platform",
+  topic: "Agent Self-Driven Development Platform: plataforma de desarrollo autodirigido por agentes",
   meanwhile: { eyebrow: "Mientras tanto", title: "Descubre lo que", accent: "vamos a presentar" },
   links: [
     { label: "ASDD", text: "La nueva forma de trabajar con agentes.", href: link("asdd") },
-    { label: "Casos de uso", text: "Once soluciones, de la llamada a la calle.", href: link("casos-de-uso-home") },
+    { label: "Casos de uso", text: "Once casos de uso, de la llamada a la calle.", href: link("casos-de-uso-home") },
     { label: "Solicitar una demo", text: "Te enseñamos cómo funciona con tu proceso.", href: link("contacto") },
   ],
   mail: "o escríbenos a",
@@ -173,7 +174,7 @@ export const contact = {
 
 export const footer = {
   // cierre de marca: titular del hero (documento de visión, apartado 12.2)
-  statement: { title: "La plataforma donde los agentes", accent: "hacen avanzar tu operación." },
+  statement: { title: "La plataforma que necesitas,", accent: "con agentes de IA que entienden tu operación." },
   contactTitle: "Contacto",
   columns: [
     { title: "Soluciones", links: [["ASDD", "asdd"], ["XOne EMM", "xone-emm"], ["Casos de uso", "casos-de-uso-home"], ["Casos de éxito", "casos-de-exito-xone"]] },
@@ -188,6 +189,8 @@ export const footer = {
 
 /** Secciones de la Home (documento de visión, apartado 12). Texto literal del documento. */
 export const home = {
+  // metadatos de la portada (título de pestaña y descripción para buscadores y vistas previas)
+  seo: { title: "XOne · Agent Self-Driven Development Platform", description: hero.subtitle },
   what: {
     eyebrow: "Qué es ASDD", title: "Más de 20 años de operación real,", accent: "ahora con agentes",
     lead: "Una plataforma donde agentes de IA propios entienden tu proceso, desarrollan la solución y la hacen funcionar en campo.",
@@ -223,24 +226,11 @@ export const home = {
     ] as { tag: string; icon: IconName; text: string }[],
     note: "Que un hecho en la calle desencadene una conversación solo es posible si la misma plataforma está en el móvil del trabajador. Esa es la ventaja de XOne frente a las empresas que solo hacen bots.",
   },
-  solutions: {
-    eyebrow: "Dos soluciones", title: "Dos soluciones,", accent: "una plataforma",
-    subtitle: "Lo que ya funciona sigue funcionando, y ahora puede sumar agentes. Cada cliente avanza al ritmo que quiere, empezando por un caso de uso concreto.",
-    items: [
-      { tag: "Mensaje principal", title: "Agent Self-Driven Development Platform (ASDD)", text: "La nueva forma de trabajar con agentes.", href: link("asdd"), cta: "Descubrir ASDD" },
-      { tag: "La base", title: "XOne EMM", text: "La solución de movilidad empresarial que XOne lleva años implantando, que agrupa todos los productos anteriores. Es la base sobre la que se apoya ASDD.", href: link("xone-emm"), cta: "Conocer XOne EMM" },
-    ],
-  },
-  usos: { eyebrow: "Casos de uso", title: "Once soluciones,", accent: "de la llamada a la calle", cta: "Ver el caso de uso", all: "Ver todos los casos de uso", allHref: link("casos-de-uso-home") },
-  why: {
-    eyebrow: "Por qué XOne", title: "Lo que", accent: "nos diferencia",
-    items: [
-      { lead: "Más de 20 años en operación de campo.", text: "La IA de XOne nace de conocer cómo trabaja un técnico, un repartidor o un inspector. Personal certificado y clientes en producción." },
-      { lead: "IA propia.", text: "XOneCode, NappAI y NappAI Voice son desarrollos propios del ecosistema XOne, no una capa encima de un servicio ajeno." },
-      { lead: "El ciclo completo en una plataforma.", text: "Conversación, decisión, ejecución en campo y evolución del software, sin pegar herramientas de distintos proveedores." },
-      { lead: "Base probada.", text: "Apps que funcionan sin cobertura, con foto, firma y geolocalización, integradas con los sistemas de la empresa." },
-      { lead: "La persona decide.", text: "Aprobaciones humanas, reglas que los agentes no pueden saltarse, traspaso a una persona cuando hace falta y registro de lo que hace cada agente." },
-    ],
+  usos: { eyebrow: "En la operación", title: "Once casos de uso,", accent: "de la llamada a la calle", cta: "Ver el caso de uso", all: "Ver todos los casos de uso", allHref: link("casos-de-uso-home") },
+  // «Pruebas» (revisión dic-2026, 2.2): casos de éxito + opiniones. Subtítulo: sectores de los casos de éxito (ya estaba en la Home)
+  proof: {
+    index: "Pruebas", eyebrow: "Casos de éxito", title: "La base:", accent: "más de 20 años en producción con XOne EMM",
+    subtitle: "Carsharing, subestaciones eléctricas, fuerza de campo, estacionamiento regulado, mantenimiento, transporte, distribución farmacéutica y prevención de riesgos.",
   },
   // [PENDIENTE] fecha y enlace del evento; se retira tras el evento
   event: { badge: "Próximamente", title: "Presentamos la nueva etapa de XOne en Valencia.", cta: { label: "Explorar", href: link("evento-valencia") } },

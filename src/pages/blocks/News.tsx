@@ -8,6 +8,8 @@ import { G, type PageDoc } from "../../content/pages/types";
 
 /* Cuerpos de las noticias: un chunk por fichero, sólo se carga el que se abre. */
 const BODIES = import.meta.glob<string>("../../content/news/*/*.md", { query: "?raw", import: "default" });
+/* Cuerpos ya cargados: el prerender y el navegador (antes de hidratar) precargan el de la noticia abierta → va en el HTML. */
+const LOADED = new Map<string, string>();
 
 const IMG = (f: string) => `https://xone.es/media/${f}`;
 export const newsBySlug = (slug: string) => NEWS.find((n) => n.slug === slug);
@@ -21,6 +23,13 @@ export function listed() {
 
 /** Fichero del cuerpo: los pares guardan su texto con el nombre de la entrada en español. */
 const bodyKey = (n: NewsMeta) => `../../content/news/${locale}/${n.orig === "en" && n.pair ? n.pair : n.body ?? n.slug}.md`;
+
+/** Carga el cuerpo de una noticia antes de renderizar (src/prerender/entry-server.tsx y src/index.tsx). */
+export async function preloadArticle(slug: string) {
+  const n = newsBySlug(slug);
+  const load = n && BODIES[bodyKey(n)];
+  if (load) LOADED.set(bodyKey(n), await load());
+}
 
 /** Primer párrafo de texto del cuerpo (sin títulos, citas, listas, imágenes ni marcas de Markdown): entradilla del destacado. */
 const firstParagraph = (md: string) => {
@@ -127,8 +136,9 @@ export function NewsList({ n, total, head }: { n: number; total: number; head: H
 /* ---------- Noticia ---------- */
 export function NewsArticle({ slug }: { slug: string }) {
   const n = newsBySlug(slug)!;
-  const [md, setMd] = useState<string | null>(null);
+  const [md, setMd] = useState<string | null>(() => LOADED.get(bodyKey(n)) ?? null);
   useEffect(() => {
+    if (LOADED.has(bodyKey(n))) return setMd(LOADED.get(bodyKey(n))!);
     const load = BODIES[bodyKey(n)];
     if (load) load().then(setMd);
     else setMd("");

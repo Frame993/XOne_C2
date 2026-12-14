@@ -1,23 +1,17 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import "./styles/theme.css";
-import { currentSlug, locale } from "./i18n";
-import { PAGES } from "./content/pages";
-import { Home } from "./pages/Home";
-import { ContentPage } from "./pages/ContentPage";
-import { NotFound } from "./pages/NotFound";
-import { EventPage } from "./pages/EventPage";
+import { App } from "./App";
+import { currentSlug } from "./i18n";
 import { BUILT_NEWS } from "./content/news/meta";
-import { articleDoc } from "./pages/blocks/News";
+import { preloadArticle } from "./pages/blocks/News";
 
-/* Enrutado por URL: `/` y `/en/` → home; `/evento-valencia/` → página del evento (diseño propio); `/slug/` y `/en/slug/` → página de contenido o noticia; el resto → 404. */
-function App() {
-  if (currentSlug === "") return <Home />;
-  if (currentSlug === "evento-valencia") return <EventPage />;
-  const page = PAGES[currentSlug];
-  if (page) return <ContentPage key={currentSlug} doc={page[locale]} />;
-  if (BUILT_NEWS.includes(currentSlug)) return <ContentPage key={currentSlug} doc={articleDoc(currentSlug)} />;
-  return <NotFound />;
-}
+const root = document.getElementById("root")!;
+const app = <StrictMode><App /></StrictMode>;
 
-createRoot(document.getElementById("root")!).render(<StrictMode><App /></StrictMode>);
+// Con el HTML generado por scripts/prerender.mjs (build) se hidrata; en desarrollo #root llega vacío y se monta de cero.
+// En una noticia, el cuerpo ya viene en el HTML: se carga antes de hidratar para que el primer render coincida.
+if (root.hasChildNodes()) {
+  const ready = BUILT_NEWS.includes(currentSlug) ? preloadArticle(currentSlug) : Promise.resolve();
+  ready.finally(() => hydrateRoot(root, app, { onRecoverableError: (e) => console.error("[hidratación]", e) }));
+} else createRoot(root).render(app);

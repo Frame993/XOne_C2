@@ -5,7 +5,8 @@ Web de XOne con el mensaje **ASDD (Agent Self-Driven Development Platform)**: Re
 ```bash
 npm install
 npm run dev          # http://localhost:5173  (Home en /, styleguide en /styleguide.html)
-npm run build        # tokens + comprobación de tipos + build (debe terminar sin errores)
+npm run build        # tokens + tipos + build + HTML por ruta (scripts/prerender.mjs); debe terminar sin errores
+npm run preview      # sirve dist/ con el HTML generado (aquí se pasa la auditoría)
 npm run tokens       # regenera los tokens desde scripts/build-tokens.mjs
 ```
 
@@ -32,7 +33,8 @@ npm run tokens       # regenera los tokens desde scripts/build-tokens.mjs
 
 | Qué | Dónde |
 |---|---|
-| Rutas (Home, páginas, noticias, 404) | `src/index.tsx`, `src/i18n.ts` |
+| Rutas (Home, páginas, noticias, 404) | `src/App.tsx`, `src/i18n.ts` · arranque e hidratación: `src/index.tsx` |
+| HTML por ruta, metadatos, sitemap, robots, 404 | `scripts/prerender.mjs` + `src/prerender/entry-server.tsx` |
 | Home | `src/pages/Home.tsx` (contenido en `src/content/site.es.ts` / `site.en.ts` → `home`) |
 | Plantilla de páginas | `src/pages/ContentPage.tsx` + `src/pages/blocks/` |
 | Contenido de páginas | `src/content/pages/*.ts` (registro en `index.ts` y `slugs.ts`) |
@@ -47,4 +49,4 @@ npm run tokens       # regenera los tokens desde scripts/build-tokens.mjs
 
 ## Despliegue
 
-Sitio estático (`dist/`). `public/_redirects` envía todas las rutas a `index.html`, que resuelve la página en el navegador. Los enlaces a páginas que aún no existen aquí apuntan a xone.es (ver `BUILT_SLUGS` en `src/content/pages/slugs.ts`).
+Sitio estático (`dist/`). El build genera un HTML por ruta (`dist/<slug>/index.html`, `dist/en/<slug>/index.html`) con la página ya renderizada y sus metadatos (título, descripción, canónico, `hreflang`, Open Graph); el navegador la hidrata. `public/_redirects` manda las URL inexistentes a `404.html` con estado 404. Dominio canónico: variable `SITE_URL` (en Netlify se usa `URL`); fuera de https://xone.es todo va con `noindex` salvo `SITE_INDEX=true`. Los enlaces a páginas que aún no existen aquí apuntan a xone.es (ver `BUILT_SLUGS` en `src/content/pages/slugs.ts`).
